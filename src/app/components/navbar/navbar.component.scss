@@ -34,9 +34,13 @@ img {
 }
 
 .side-menu-option {
-    width: 100%;
     background: none;
     color: white !important;
+}
+
+mat-list-item button {
+    justify-content: left;
+    width: 100%;
 }
 
 mat-icon {
@@ -47,6 +51,7 @@ mat-icon {
     mat-sidenav {
         display: none;
     }
+
     #menu-icon {
         display: none;
     }
@@ -62,7 +67,8 @@ mat-icon {
     .top-menu-option {
         display: none;
     }
-    img{
+
+    img {
         max-width: 45%;
     }
 }

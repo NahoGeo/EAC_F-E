@@ -33,15 +33,19 @@ img {
     z-index: 99;
 }
 
-h5{
+h5 {
     text-align: center;
     color: white;
 }
 
 .side-menu-option {
-    width: 100%;
     background: none;
     color: white !important;
+}
+
+mat-list-item button {
+    justify-content: left;
+    width: 100%;
 }
 
 mat-icon {
