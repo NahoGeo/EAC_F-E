@@ -1,0 +1,58 @@
+<mat-toolbar>
+    <button (click)="sidenav.toggle()" mat-icon-button id="menu-icon" aria-label="Example icon-button with menu icon">
+        <mat-icon>menu</mat-icon>
+    </button>
+    <!-- logo and/or brand -->
+    <img src="../assets/eac_white_logo.png" alt="Logo">
+    <!-- <span> {{company.name}} </span> -->
+</mat-toolbar>
+
+<mat-sidenav-container>
+    <mat-sidenav #sidenav color="primary" [fixedInViewport]="true" [fixedTopGap]="60" mode="side">
+        <mat-nav-list>
+            <mat-list-item>
+                <button mat-button routerLink="/dashboard" (click)="sidenav.toggle()"
+                    class="side-menu-option"><mat-icon>dashboard</mat-icon>Main</button>
+            </mat-list-item>
+            <mat-list-item>
+                <h5 mat-button>Configuraciones</h5>
+            </mat-list-item>
+            <mat-list-item>
+                <button mat-button routerLink="/home-config" (click)="sidenav.toggle()"
+                    class="side-menu-option"><mat-icon>home</mat-icon>Home</button>
+            </mat-list-item>
+            <mat-list-item>
+                <button mat-button routerLink="/products" (click)="sidenav.toggle()"
+                    class="side-menu-option"><mat-icon>store</mat-icon>Productos y Servicios</button>
+            </mat-list-item>
+            <mat-list-item>
+                <button mat-button routerLink="/galery" (click)="sidenav.toggle()"
+                    class="side-menu-option"><mat-icon>perm_media</mat-icon>Galería</button>
+            </mat-list-item>
+            <mat-list-item>
+                <button mat-button routerLink="/about" (click)="sidenav.toggle()"
+                    class="side-menu-option"><mat-icon>business</mat-icon>Acerca de</button>
+            </mat-list-item>
+            <mat-list-item>
+                <button mat-button routerLink="/contact" (click)="sidenav.toggle()"
+                    class="side-menu-option"><mat-icon>contacts</mat-icon>Contacto</button>
+            </mat-list-item>
+            <mat-list-item>
+                <h5 mat-button>Acciones</h5>
+            </mat-list-item>
+            <mat-list-item>
+                <button mat-button routerLink="/home" (click)="sidenav.toggle()"
+                    class="side-menu-option"><mat-icon>supervisor_account</mat-icon>Cuentas</button>
+            </mat-list-item>
+            <mat-list-item>
+                <button mat-button routerLink="/home" (click)="sidenav.toggle()"
+                    class="side-menu-option"><mat-icon>arrow_back</mat-icon>Salir</button>
+            </mat-list-item>
+        </mat-nav-list>
+    </mat-sidenav>
+</mat-sidenav-container>
+<!-- <mat-menu class="mini-menu" #home="matMenu">
+    <mat-divider></mat-divider>
+    <button mat-menu-item routerLink="/carousel" (click)="sidenav.toggle()"><mat-icon>vertical_split</mat-icon>carousel</button>
+    <mat-divider></mat-divider>
+</mat-menu> -->

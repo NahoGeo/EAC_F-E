@@ -1,0 +1,118 @@
+import { Component, OnInit, TemplateRef } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { DialogComponent } from 'src/app/components/dialog/dialog.component';
+import { Dialog } from 'src/app/interfaces/dialog';
+import { User } from 'src/app/interfaces/user';
+import { ApiService } from 'src/app/services/api.service';
+import { DialogService } from 'src/app/services/dialog.service';
+import { SingUpService } from 'src/app/services/sign/sing-up.service';
+import { SnackBarService } from 'src/app/services/snack-bar.service';
+
+@Component({
+  selector: 'app-sign-up',
+  templateUrl: './sign-up.component.html',
+  styleUrls: ['./sign-up.component.scss']
+})
+export class SignUpComponent implements OnInit {
+
+  waitting: boolean = false
+
+  user: User = {
+    name: '',
+    lastname: '',
+    email: '',
+    password: ''
+  }
+
+  roles!: Array<any>
+
+  accountType!: string | null
+
+  confirmPassword: any
+
+  matDialogRef!: MatDialogRef<DialogComponent>
+
+  constructor(
+    private dialogSvc: DialogService,
+    private signUpSvc: SingUpService,
+    private snackBar: SnackBarService,
+    private route: ActivatedRoute,
+    private apiSvc: ApiService
+  ) { }
+
+  ngOnInit(): void {
+    let paramsObserver = {
+      next: (res: ParamMap) => {
+        this.accountType = res.get('account-type')
+      },
+      error: (err: any) => {
+        console.error('error recibido del servidor', err)
+      }
+    }
+    this.route.paramMap.subscribe(paramsObserver);
+    let snackObserver = {
+      next: (res: any) => {
+        if (res.error) {
+          this.snackBar.showSnackBar(res.message, 'Cerrar', 'error')
+        } else {
+          this.roles = res.data
+        }
+      },
+      error: (err: any) => {
+        console.error('error recibido del servidor', err)
+        this.snackBar.showSnackBar('Error en el servidor', 'Cerrar', 'error')
+      }
+    }
+    this.apiSvc.getRoles().subscribe(snackObserver)
+  }
+
+  checkInputs(e: Array<any>, templates?: Array<TemplateRef<any>>) {
+    this.user = e[0]
+    this.confirmPassword = e[1]
+    //let errorPass = templates[0]
+    //let allGood = templates[1]
+
+    if (this.user.password !== this.confirmPassword) {
+      /* let data: Dialog = {
+        template: errorPass
+      }
+      this.matDialogRef = this.dialogSvc.dialog(data) */
+      this.snackBar.showSnackBar('Contraseñas no coinciden', 'Cerrar', 'error')
+    } else {
+      this.waitting = true
+      let observer = {
+        next: (res: any) => {
+          if (res.error) {
+            this.snackBar.showSnackBar(res.message, 'Cerrar', 'error')
+          } else {
+            this.snackBar.showSnackBar(res.message, 'Cerrar', 'success')
+          }
+          this.waitting = false
+          /* let data: Dialog = {
+            template: allGood
+          }
+          this.matDialogRef = this.dialogSvc.dialog(data) */
+        },
+        error: (err: any) => {
+          console.error('error recibido del servidor', err)
+          this.snackBar.showSnackBar('Error en el servidor', 'Cerrar', 'error')
+          this.waitting = false
+        }
+      }
+      switch (this.accountType) {
+        case 'client':
+          this.signUpSvc.signUp(this.user, 'client').subscribe(observer)
+          break;
+      
+        default:
+          this.signUpSvc.signUp(this.user, 'customer').subscribe(observer)
+          break;
+      }
+    }
+  }
+
+  closeDialog() {
+    //this.matDialogRef.close()
+  }
+}

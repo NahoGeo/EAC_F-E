@@ -1,0 +1,15 @@
+<app-spiner *ngIf="waitting"></app-spiner>
+<app-sign-form (fields)="signIn($event)"></app-sign-form>
+
+<!-- <ng-template #receivedValues>
+    <div class="dialog-container">
+        <h1 mat-dialog-title>Valores recibidos</h1>
+        <div mat-dialog-content>
+            <p>Email: {{user.email}}</p>
+            <p>Password: <b>Secreto</b></p>
+        </div>
+        <div mat-dialog-actions>
+            <button mat-raised-button mat-dialog-close (click)="closeDialog()">OK</button>
+        </div>
+    </div>
+</ng-template> -->

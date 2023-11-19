@@ -1,0 +1,75 @@
+#max-content,
+#internal-content {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: darken($color: #0f74bd, $amount: 10%);
+}
+
+#internal-content {
+  gap: 10px;
+}
+
+img {
+  min-width: 150px;
+  max-width: 300px;
+  width: 100%;
+}
+
+.example-form {
+  margin-top: 5px;
+  min-width: 150px;
+  max-width: 300px;
+  width: 100%;
+}
+
+.example-full-width {
+  width: 100%;
+}
+
+span {
+  color: red;
+}
+
+button {
+  margin: 0px 0px 5px 0px;
+}
+
+.success {
+  background-color: #f06625 !important;
+  color: whitesmoke !important;
+}
+
+.cancel {
+  background-color: lighten(#e3242a, 10%) !important;
+  color: whitesmoke !important;
+}
+
+.buttons-container {
+  margin-top: 5px;
+  min-width: 150px;
+  max-width: 300px;
+  width: 100%;
+  display: grid;
+}
+
+.disabled {
+  background-color: lighten(#f06625, 10%) !important;
+  color: gray !important;
+}
+
+.stepper{
+  background-color: darken($color: #0f74bd, $amount: 10%);
+}
+
+a{
+  text-decoration: none;
+  color: white !important;
+}
+
+mat-error{
+  color: #e3242a;
+}

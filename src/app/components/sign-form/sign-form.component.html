@@ -1,0 +1,165 @@
+<div id="max-content">
+    <div id="internal-content">
+        <img src="../../../assets/eac_white_logo.png" alt="Logo">
+        <!-- Sign In Form -->
+        <form *ngIf="!accountType" class="example-form" [formGroup]="signInForm" (ngSubmit)="sendForm()">
+            <mat-form-field class="example-full-width" matTooltip="ex: example@example.com">
+                <mat-label>Correo</mat-label>
+                <input matInput placeholder="Correo" formControlName="email">
+                <!-- <mat-hint>Errors appear instantly!</mat-hint> -->
+                <!-- <mat-error
+                    *ngIf="signInForm.controls.email.hasError('validEmail') && !signInForm.controls.email.hasError('required')">
+                    Ingrese un correo válido
+                </mat-error>
+                <mat-error *ngIf="signInForm.controls.email.hasError('required')">
+                    El correo es <strong>requerido</strong>
+                </mat-error> -->
+            </mat-form-field>
+            <mat-form-field class="example-full-width">
+                <mat-label>Contraseña</mat-label>
+                <input matInput [type]="hide ? 'password' : 'text'" placeholder="Contraseña" formControlName="password"
+                    matTooltip="Al menos 8 caracteres, una mayúscula, una minúscula, un número y un caracter especial (!@#$...etc.)">
+                <button mat-icon-button type="button" matSuffix (click)="hide = !hide"
+                    [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                    <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                </button>
+                <!-- <mat-hint>Errors appear instantly!</mat-hint> -->
+                <!-- <mat-error
+                    *ngIf="signInForm.controls.password.hasError('hasCapitalCase') && !signInForm.controls.email.hasError('required')">
+                    Debe tener al menos una mayúscula
+                </mat-error>
+                <mat-error
+                    *ngIf="signInForm.controls.password.hasError('hasSmallCase') && !signInForm.controls.email.hasError('required')">
+                    Debe tener al menos una minúscula
+                </mat-error>
+                <mat-error
+                    *ngIf="signInForm.controls.password.hasError('hasNumber') && !signInForm.controls.email.hasError('required')">
+                    Debe tener al menos un número
+                </mat-error>
+                <mat-error
+                    *ngIf="signInForm.controls.password.hasError('hasSpecialCharacter') && !signInForm.controls.email.hasError('required')">
+                    Debe tener al menos un caracter especial (!#$...etc.)
+                </mat-error>
+                <mat-error
+                    *ngIf="signInForm.controls.password.hasError('minlength') && !signInForm.controls.email.hasError('required')">
+                    Debe tener al menos 8 caracteres
+                </mat-error>
+                <mat-error *ngIf="signInForm.controls.password.hasError('required')">
+                    La contraseña es <strong>requerida</strong>
+                </mat-error> -->
+            </mat-form-field>
+            <mat-form-field class="example-full-width">
+                <mat-label>Seleccione tipo de cuenta</mat-label>
+                <mat-select formControlName="accountSelectType" required>
+                    <mat-option>--</mat-option>
+                    <mat-option value="customer">Individual</mat-option>
+                    <mat-option value="client">Empresarial</mat-option>
+                    <mat-option value="user">Especial</mat-option>
+                </mat-select>
+            </mat-form-field>
+            <div class="buttons-container">
+                <button type="submit" [ngClass]="{'disabled': signInForm.invalid, 'success': !signInForm.invalid}"
+                    mat-stroked-button [disabled]="signInForm.invalid">Entrar</button>
+                <button class="cancel" mat-stroked-button routerLink="/home">Cancelar</button>
+                <br>
+                <a mat-button routerLink="/select-account">Crear Nueva Cuenta</a>
+            </div>
+        </form>
+
+        <!-- Sign Up Form customer -->
+        <form *ngIf="accountType === 'customer'" class="example-form" [formGroup]="signUpForm" (ngSubmit)="sendForm()">
+            <mat-form-field class="example-full-width">
+                <mat-label>Nombre</mat-label>
+                <input matInput placeholder="Nombre" formControlName="name">
+            </mat-form-field>
+            <mat-form-field class="example-full-width">
+                <mat-label>Apellido</mat-label>
+                <input matInput placeholder="Apellido" formControlName="lastname">
+            </mat-form-field>
+            <mat-form-field class="example-full-width" matTooltip="ex: example@example.com">
+                <mat-label>Correo</mat-label>
+                <input matInput placeholder="Correo" formControlName="email">
+            </mat-form-field>
+            <mat-form-field class="example-full-width">
+                <mat-label>Contraseña</mat-label>
+                <input matInput [type]="hide ? 'password' : 'text'" placeholder="Contraseña" formControlName="password"
+                    matTooltip="Al menos 8 caracteres, una mayúscula, una minúscula, un número y un caracter especial (!@#$...etc.)">
+                <button mat-icon-button type="button" matSuffix (click)="hide = !hide"
+                    [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                    <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                </button>
+            </mat-form-field>
+            <mat-form-field class="example-full-width" matTooltip="Debe ser la misma que contraseña">
+                <mat-label>Confirmar Contraseña</mat-label>
+                <input matInput type="password" placeholder="Confirmar Contraseña"
+                    formControlName="confirmPassword"><!-- (focus)="addValidator()" -->
+            </mat-form-field>
+            <div class="buttons-container">
+                <button type="submit" [ngClass]="{'disabled': signUpForm.invalid, 'success': !signUpForm.invalid}"
+                    mat-raised-button [disabled]="signUpForm.invalid">Crear Cuenta</button>
+                <button class="cancel" mat-raised-button routerLink="/home">Cancelar</button>
+                <br>
+                <a mat-button routerLink="/sign-in">Cuenta Existente</a>
+            </div>
+        </form>
+
+        <!-- Sign Up Form client -->
+        <mat-stepper class="stepper" orientation="vertical" #stepper *ngIf="accountType === 'client'">
+            <mat-step [stepControl]="signUpFormClient" label="Información de la Empresa">
+                <form class="example-form" [formGroup]="signUpFormClient">
+                    <mat-form-field class="example-full-width">
+                        <mat-label>Nombre de la Empresa</mat-label>
+                        <input matInput placeholder="Nombre de la Empresa" formControlName="companyName">
+                    </mat-form-field>
+                    <mat-form-field class="example-full-width">
+                        <mat-label>Correo de la Empresa</mat-label>
+                        <input matInput placeholder="Correo de la Empresa" formControlName="companyEmail">
+                    </mat-form-field>
+                    <div>
+                        <button mat-button matStepperNext>Next</button>
+                    </div>
+                </form>
+            </mat-step>
+            <mat-step [stepControl]="signUpForm" label="Información del Representante">
+                <form class="example-form" [formGroup]="signUpForm">
+                    <mat-form-field class="example-full-width">
+                        <mat-label>Nombre</mat-label>
+                        <input matInput placeholder="Nombre" formControlName="name">
+                    </mat-form-field>
+                    <mat-form-field class="example-full-width">
+                        <mat-label>Apellido</mat-label>
+                        <input matInput placeholder="Apellido" formControlName="lastname">
+                    </mat-form-field>
+                    <mat-form-field class="example-full-width" matTooltip="ex: example@example.com">
+                        <mat-label>Correo</mat-label>
+                        <input matInput placeholder="Correo" formControlName="email">
+                    </mat-form-field>
+                    <mat-form-field class="example-full-width">
+                        <mat-label>Contraseña</mat-label>
+                        <input matInput [type]="hide ? 'password' : 'text'" placeholder="Contraseña" formControlName="password"
+                            matTooltip="Al menos 8 caracteres, una mayúscula, una minúscula, un número y un caracter especial (!@#$...etc.)">
+                        <button mat-icon-button type="button" matSuffix (click)="hide = !hide"
+                            [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                            <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        </button>
+                    </mat-form-field>
+                    <mat-form-field class="example-full-width" matTooltip="Debe ser la misma que contraseña">
+                        <mat-label>Confirmar Contraseña</mat-label>
+                        <input matInput type="password" placeholder="Confirmar Contraseña"
+                            formControlName="confirmPassword"><!-- (focus)="addValidator()" -->
+                    </mat-form-field>
+                    <div>
+                        <button mat-button matStepperPrevious>Back</button>
+                    </div>
+                </form>
+            </mat-step>
+        </mat-stepper>
+        <div *ngIf="accountType === 'client'" class="buttons-container">
+            <button [ngClass]="{'disabled': signUpForm.invalid, 'success': !signUpForm.invalid}" mat-raised-button
+                [disabled]="signUpForm.invalid" (click)="sendForm()">Crear Cuenta</button>
+            <button class="cancel" mat-raised-button routerLink="/home">Cancelar</button>
+            <br>
+            <a mat-button routerLink="/sign-in">Cuenta Existente</a>
+        </div>
+    </div>
+</div>

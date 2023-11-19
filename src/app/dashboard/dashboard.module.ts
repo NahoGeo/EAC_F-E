@@ -1,0 +1,39 @@
+//Angular Imports
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { AppRoutingModule } from '../app-routing.module';
+//Components Imports
+import { ComponentsModule } from '../components/components.module';
+import { HomeConfigComponent } from './home-config/home-config.component';
+import { CarouselComponent } from './carousel/carousel.component';
+//Material Design Imports
+import { MatCardModule } from '@angular/material/card';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
+
+
+
+@NgModule({
+  declarations: [
+    HomeConfigComponent,
+    CarouselComponent
+  ],
+  imports: [
+    CommonModule,
+    ComponentsModule,
+    AppRoutingModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatCardModule,
+    MatCheckboxModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule
+  ]
+})
+export class DashboardModule { }

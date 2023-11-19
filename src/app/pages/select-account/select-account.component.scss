@@ -1,0 +1,42 @@
+#max-content,
+#internal-content {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: darken($color: #0f74bd, $amount: 10%);
+}
+
+#internal-content {
+    gap: 10px;
+}
+
+img {
+    min-width: 150px;
+    max-width: 300px;
+    width: 100%;
+}
+
+.success {
+    background-color: #f06625 !important;
+    color: whitesmoke !important;
+}
+
+.cancel {
+    background-color: lighten(#e3242a, 10%) !important;
+    color: whitesmoke !important;
+}
+
+.buttons-container {
+    margin-top: 5px;
+    min-width: 150px;
+    max-width: 300px;
+    width: 100%;
+    display: grid;
+}
+
+.options-button {
+    margin: 5px;
+}

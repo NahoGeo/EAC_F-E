@@ -1,0 +1,49 @@
+mat-toolbar {
+    position: sticky;
+    top: 0;
+    background-color: darken($color: #0f74bd, $amount: 10%);
+    height: 60px;
+    z-index: 99;
+}
+
+img {
+    max-width: 25%;
+    max-height: 60px;
+    margin-right: 5px;
+    object-fit: contain;
+}
+
+#menu-title {
+    font-size: larger;
+}
+
+.top-menu-option {
+    border: none;
+    color: white !important;
+}
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+//------------------------ MAT SIDENAV ------------------------//
+
+.mat-sidenav {
+    background-color: darken($color: #0f74bd, $amount: 10%);
+    z-index: 99;
+}
+
+h5{
+    text-align: center;
+    color: white;
+}
+
+.side-menu-option {
+    width: 100%;
+    background: none;
+    color: white !important;
+}
+
+mat-icon {
+    color: white;
+}

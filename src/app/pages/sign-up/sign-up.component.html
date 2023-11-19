@@ -1,0 +1,28 @@
+<app-spiner *ngIf="waitting"></app-spiner>
+<app-sign-form [accountType]="accountType" (fields)="checkInputs($event)"></app-sign-form>
+
+<!-- <ng-template #passwordDoesntMatch>
+    <div class="dialog-container">
+        <h1 mat-dialog-title>Las contraseñas no coinciden</h1>
+        <div mat-dialog-content>
+            <p>Los campos de Contraseña y Confirmar Contraseña deben ser iguales.</p>
+            <p>Original: {{user.password}}</p>
+            <p>Confirmacion: {{confirmPassword}}</p>
+        </div>
+        <div mat-dialog-actions>
+            <button mat-raised-button mat-dialog-close (click)="closeDialog()">OK</button>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #receivedValues>
+    <div class="dialog-container">
+        <h1 mat-dialog-title>Valores recibidos</h1>
+        <div mat-dialog-content>
+            <p> {{user | json}} </p>
+        </div>
+        <div mat-dialog-actions>
+            <button mat-raised-button mat-dialog-close (click)="closeDialog()">OK</button>
+        </div>
+    </div>
+</ng-template> -->
