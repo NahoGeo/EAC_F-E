@@ -9,7 +9,7 @@ import { Carousel } from '../interfaces/carousel';
 export class CarouselService {
 
   private apiLink = 'http://localhost:3000/api/carousel'
-  private apiLink2 = 'http://192.168.1.5:3000/api/carousel'
+  private apiLink2 = 'http://192.168.1.19:3000/api/carousel'
   private apiLink3 = 'https://leech-massive-correctly.ngrok-free.app/api/carousel'
 
   constructor(private httpClient: HttpClient) { }

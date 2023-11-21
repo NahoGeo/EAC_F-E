@@ -66,7 +66,46 @@
             </div>
         </form>
 
-        <!-- Sign Up Form customer -->
+        <!-- Sign Up Form User -->
+        <form *ngIf="accountType === 'customer'" class="example-form" [formGroup]="signUpForm" (ngSubmit)="sendForm()">
+            <mat-form-field class="example-full-width">
+                <mat-label>Nombre</mat-label>
+                <input matInput placeholder="Nombre" formControlName="name">
+            </mat-form-field>
+            <mat-form-field class="example-full-width">
+                <mat-label>Apellido</mat-label>
+                <input matInput placeholder="Apellido" formControlName="lastname">
+            </mat-form-field>
+            <mat-form-field class="example-full-width" matTooltip="ex: example@example.com">
+                <mat-label>Correo</mat-label>
+                <input matInput placeholder="Correo" formControlName="email">
+            </mat-form-field>
+            <mat-form-field class="example-full-width" matTooltip="seleccionar role del nuevo usuario">
+                <mat-label>Correo</mat-label>
+                <input matInput placeholder="Correo" formControlName="email">
+            </mat-form-field>
+            <mat-form-field class="example-full-width">
+                <mat-label>Contraseña</mat-label>
+                <input matInput [type]="hide ? 'password' : 'text'" placeholder="Contraseña" formControlName="password"
+                    matTooltip="Al menos 8 caracteres, una mayúscula, una minúscula, un número y un caracter especial (!@#$...etc.)">
+                <button mat-icon-button type="button" matSuffix (click)="hide = !hide"
+                    [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                    <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                </button>
+            </mat-form-field>
+            <mat-form-field class="example-full-width" matTooltip="Debe ser la misma que contraseña">
+                <mat-label>Confirmar Contraseña</mat-label>
+                <input matInput type="password" placeholder="Confirmar Contraseña"
+                    formControlName="confirmPassword"><!-- (focus)="addValidator()" -->
+            </mat-form-field>
+            <div class="buttons-container">
+                <button type="submit" [ngClass]="{'disabled': signUpForm.invalid, 'success': !signUpForm.invalid}"
+                    mat-raised-button [disabled]="signUpForm.invalid">Crear Cuenta</button>
+                <button class="cancel" mat-raised-button routerLink="/home">Cancelar</button>
+            </div>
+        </form>
+
+        <!-- Sign Up Form Customer -->
         <form *ngIf="accountType === 'customer'" class="example-form" [formGroup]="signUpForm" (ngSubmit)="sendForm()">
             <mat-form-field class="example-full-width">
                 <mat-label>Nombre</mat-label>
@@ -103,7 +142,7 @@
             </div>
         </form>
 
-        <!-- Sign Up Form client -->
+        <!-- Sign Up Form Client -->
         <mat-stepper class="stepper" orientation="vertical" #stepper *ngIf="accountType === 'client'">
             <mat-step [stepControl]="signUpFormClient" label="Información de la Empresa">
                 <form class="example-form" [formGroup]="signUpFormClient">

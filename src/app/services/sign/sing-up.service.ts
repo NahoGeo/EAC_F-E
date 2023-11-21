@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs'
 import { User } from 'src/app/interfaces/user';
-declare type UserType = 'customer'|'client'|'user'
+declare type UserType = 'customer' | 'client' | 'user'
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ declare type UserType = 'customer'|'client'|'user'
 export class SingUpService {
 
   private apiLink = 'http://localhost:3000/api/sign'
-  private apiLink2 = 'http://192.168.1.5:3000/api/sign'
+  private apiLink2 = 'http://192.168.1.19:3000/api/sign'
   private apiLink3 = 'https://leech-massive-correctly.ngrok-free.app/api/sign'
 
   constructor(private httpClient: HttpClient) { }
@@ -27,7 +27,7 @@ export class SingUpService {
     return this.httpClient.get<any>(`${this.apiLink2}/${id}`)
   }
 
-  signUp(body: User, userType:UserType): Observable<any> {
+  signUp(body: User, userType: UserType): Observable<any> {
     return this.httpClient.post<User>(`${this.apiLink2}/sign-up/${userType}`, body)
   }
 

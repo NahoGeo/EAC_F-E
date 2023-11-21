@@ -7,6 +7,7 @@ import { AppRoutingModule } from '../app-routing.module';
 import { ComponentsModule } from '../components/components.module';
 import { HomeConfigComponent } from './home-config/home-config.component';
 import { CarouselComponent } from './carousel/carousel.component';
+import { UsersConfigComponent } from './users-config/users-config.component';
 //Material Design Imports
 import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -14,13 +15,15 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
+import { MatTableModule } from '@angular/material/table';
 
 
 
 @NgModule({
   declarations: [
     HomeConfigComponent,
-    CarouselComponent
+    CarouselComponent,
+    UsersConfigComponent
   ],
   imports: [
     CommonModule,
@@ -33,7 +36,8 @@ import { MatIconModule } from '@angular/material/icon';
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
-    MatIconModule
+    MatIconModule,
+    MatTableModule
   ]
 })
 export class DashboardModule { }

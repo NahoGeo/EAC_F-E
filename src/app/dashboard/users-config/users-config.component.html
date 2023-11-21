@@ -1,0 +1,19 @@
+<app-spiner *ngIf="waiting"></app-spiner>
+<app-dashboard-navbar></app-dashboard-navbar>
+<h3>Manejo de Usuarios</h3>
+
+
+<!-- users table -->
+<h4 *ngIf="dataUsersSource.length > 0">Lista de usuarios</h4>
+<app-table *ngIf="dataUsersSource.length > 0" [displayedColumns]="displayedUsersColumns" [columns]="usersColums"
+    [dataSource]="dataUsersSource"></app-table>
+<br>
+<!-- customerstable -->
+<h4 *ngIf="dataCustomersSource.length > 0">Lista de Clientes Individuales</h4>
+<app-table *ngIf="dataCustomersSource.length > 0" [displayedColumns]="displayedCustomersColumns" [columns]="customersColums"
+    [dataSource]="dataCustomersSource"></app-table>
+<br>
+<!-- clients table -->
+<h4 *ngIf="dataClientsSource.length > 0">Lista de Clientes Empresariales</h4>
+<app-table *ngIf="dataClientsSource.length > 0" [displayedColumns]="displayedClientsColumns" [columns]="clientsColums"
+    [dataSource]="dataClientsSource"></app-table>

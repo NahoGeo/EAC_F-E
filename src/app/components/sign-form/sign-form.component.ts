@@ -1,5 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
+import { Client } from 'src/app/interfaces/client';
+import { Customer } from 'src/app/interfaces/customer';
 import { User } from 'src/app/interfaces/user';
 import { ValidatorsService } from 'src/app/services/validators.service';
 
@@ -35,6 +37,20 @@ export class SignFormComponent implements OnInit {
     confirmPassword: ['', this.passwordValidators]
   })
 
+  signUpFormClient = this.fb.group({
+    companyName: ['', [Validators.required]],
+    companyEmail: ['', [
+      Validators.required,
+      ValidatorsService.patternValidator(/([a-z\d\.-]+)@([a-z\d-]+)\.([a-z]{2,8})(\.[a-z]{2,8})?/, { validEmail: true })
+    ]]
+  })
+
+  signUpFormUser = this.fb.group({
+    role: ['', [
+      Validators.required
+    ]]
+  })
+
   signInForm = this.fb.group({
     email: ['', [
       Validators.required,
@@ -42,14 +58,6 @@ export class SignFormComponent implements OnInit {
     ]],
     password: ['', this.passwordValidators],
     accountSelectType: [null, Validators.required]
-  })
-
-  signUpFormClient = this.fb.group({
-    companyName: ['', [Validators.required]],
-    companyEmail: ['', [
-      Validators.required,
-      ValidatorsService.patternValidator(/([a-z\d\.-]+)@([a-z\d-]+)\.([a-z]{2,8})(\.[a-z]{2,8})?/, { validEmail: true })
-    ]]
   })
 
   constructor(private fb: FormBuilder) { }
@@ -63,7 +71,7 @@ export class SignFormComponent implements OnInit {
   } */
 
   sendForm() {
-    let user: User
+    let user: Customer | Client | User
 
     if (this.accountType === 'customer') {
 
@@ -85,6 +93,19 @@ export class SignFormComponent implements OnInit {
         lastname: this.signUpForm.controls.lastname.value!,
         email: this.signUpForm.controls.email.value!,
         password: this.signUpForm.controls.password.value!
+      }
+
+
+      this.fields.emit([user, this.signUpForm.controls.confirmPassword.value])
+
+    } else if (this.accountType === 'user') {
+
+      user = {
+        name: this.signUpForm.controls.name.value!,
+        lastname: this.signUpForm.controls.lastname.value!,
+        email: this.signUpForm.controls.email.value!,
+        password: this.signUpForm.controls.password.value!,
+        role: this.signUpFormUser.controls.role.value!
       }
 
 

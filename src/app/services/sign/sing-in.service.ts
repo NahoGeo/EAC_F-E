@@ -11,7 +11,7 @@ declare type UserType = 'customer'|'client'|'user'
 export class SingInService {
 
   private apiLink = 'http://localhost:3000/api/sign'
-  private apiLink2 = 'http://192.168.1.5:3000/api/sign'
+  private apiLink2 = 'http://192.168.1.19:3000/api/sign'
   private apiLink3 = 'https://leech-massive-correctly.ngrok-free.app/api/sign'
 
   constructor(private httpClient: HttpClient) { }

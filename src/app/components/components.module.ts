@@ -1,9 +1,11 @@
+// Angular Imports
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button'
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SignFormComponent } from './sign-form/sign-form.component';
 import { DashboardNavbarComponent } from './dashboard-navbar/dashboard-navbar.component'
 import { AppRoutingModule } from '../app-routing.module';
@@ -20,8 +22,12 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatGridListModule } from "@angular/material/grid-list";
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatSelectModule } from '@angular/material/select';
-import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SpinerComponent } from './spiner/spiner.component';
+import { TableComponent } from './table/table.component';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 
 
@@ -32,19 +38,22 @@ import { SpinerComponent } from './spiner/spiner.component';
     NavbarComponent,
     DashboardNavbarComponent,
     DialogComponent,
-    SpinerComponent
+    SpinerComponent,
+    TableComponent
   ],
   exports: [
     SignFormComponent,
     NavbarComponent,
     DashboardNavbarComponent,
-    SpinerComponent
+    SpinerComponent,
+    TableComponent
   ],
   imports: [
     AppRoutingModule,
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
+    IconsModule,
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
@@ -59,7 +68,9 @@ import { SpinerComponent } from './spiner/spiner.component';
     MatStepperModule,
     MatSelectModule,
     MatProgressSpinnerModule,
-    IconsModule
+    MatTableModule,
+    MatSortModule,
+    MatPaginatorModule
   ]
 })
 export class ComponentsModule { }

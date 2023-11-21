@@ -11,6 +11,7 @@ import { ContactComponent } from './pages/contact/contact.component';
 import { DashboardComponent } from './dashboard/dashboard/dashboard.component';
 import { SelectAccountComponent } from './pages/select-account/select-account.component';
 import { HomeConfigComponent } from './dashboard/home-config/home-config.component';
+import { UsersConfigComponent } from './dashboard/users-config/users-config.component';
 
 const routes: Routes = [
   //Pages Routes
@@ -58,6 +59,10 @@ const routes: Routes = [
   {
     path: 'carousel',
     component: CarouselComponent
+  },
+  {
+    path: 'users-config',
+    component: UsersConfigComponent
   },
   //Config Routes Path
   {
