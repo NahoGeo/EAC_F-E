@@ -2,7 +2,7 @@
 <app-dashboard-navbar></app-dashboard-navbar>
 <h3>Manejo de Usuarios</h3>
 
-
+<button mat-raised-button routerLink="/sign-up/user"><mat-icon>add</mat-icon>Crear usuario nuevo</button>
 <!-- users table -->
 <h4 *ngIf="dataUsersSource.length > 0">Lista de usuarios</h4>
 <app-table *ngIf="dataUsersSource.length > 0" [displayedColumns]="displayedUsersColumns" [columns]="usersColums"

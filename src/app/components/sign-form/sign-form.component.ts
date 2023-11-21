@@ -13,6 +13,7 @@ import { ValidatorsService } from 'src/app/services/validators.service';
 export class SignFormComponent implements OnInit {
 
   @Input() accountType!: string | undefined | null
+  @Input() roles!: Array<any>
   @Output() fields = new EventEmitter<any>()
 
   hide: boolean = true
@@ -34,7 +35,8 @@ export class SignFormComponent implements OnInit {
       ValidatorsService.patternValidator(/([a-z\d\.-]+)@([a-z\d-]+)\.([a-z]{2,8})(\.[a-z]{2,8})?/, { validEmail: true })
     ]],
     password: ['', this.passwordValidators],
-    confirmPassword: ['', this.passwordValidators]
+    confirmPassword: ['', this.passwordValidators],
+    role: ['']
   })
 
   signUpFormClient = this.fb.group({
@@ -42,12 +44,6 @@ export class SignFormComponent implements OnInit {
     companyEmail: ['', [
       Validators.required,
       ValidatorsService.patternValidator(/([a-z\d\.-]+)@([a-z\d-]+)\.([a-z]{2,8})(\.[a-z]{2,8})?/, { validEmail: true })
-    ]]
-  })
-
-  signUpFormUser = this.fb.group({
-    role: ['', [
-      Validators.required
     ]]
   })
 
@@ -105,7 +101,7 @@ export class SignFormComponent implements OnInit {
         lastname: this.signUpForm.controls.lastname.value!,
         email: this.signUpForm.controls.email.value!,
         password: this.signUpForm.controls.password.value!,
-        role: this.signUpFormUser.controls.role.value!
+        role: this.signUpForm.controls.role.value!
       }
 
 

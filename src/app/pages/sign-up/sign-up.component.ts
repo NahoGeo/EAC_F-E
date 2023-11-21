@@ -1,6 +1,6 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 import { DialogComponent } from 'src/app/components/dialog/dialog.component';
 import { Dialog } from 'src/app/interfaces/dialog';
 import { User } from 'src/app/interfaces/user';
@@ -38,6 +38,7 @@ export class SignUpComponent implements OnInit {
     private signUpSvc: SingUpService,
     private snackBar: SnackBarService,
     private route: ActivatedRoute,
+    private router: Router,
     private apiSvc: ApiService
   ) { }
 
@@ -51,20 +52,23 @@ export class SignUpComponent implements OnInit {
       }
     }
     this.route.paramMap.subscribe(paramsObserver);
-    let snackObserver = {
-      next: (res: any) => {
-        if (res.error) {
-          this.snackBar.showSnackBar(res.message, 'Cerrar', 'error')
-        } else {
-          this.roles = res.data
+
+    if (this.accountType === 'user') {
+      let snackObserver = {
+        next: (res: any) => {
+          if (res.error) {
+            this.snackBar.showSnackBar(res.message, 'Cerrar', 'error')
+          } else {
+            this.roles = res.data
+          }
+        },
+        error: (err: any) => {
+          console.error('error recibido del servidor', err)
+          this.snackBar.showSnackBar('Error en el servidor', 'Cerrar', 'error')
         }
-      },
-      error: (err: any) => {
-        console.error('error recibido del servidor', err)
-        this.snackBar.showSnackBar('Error en el servidor', 'Cerrar', 'error')
       }
+      this.apiSvc.getRoles().subscribe(snackObserver)
     }
-    this.apiSvc.getRoles().subscribe(snackObserver)
   }
 
   checkInputs(e: Array<any>, templates?: Array<TemplateRef<any>>) {
@@ -87,6 +91,11 @@ export class SignUpComponent implements OnInit {
             this.snackBar.showSnackBar(res.message, 'Cerrar', 'error')
           } else {
             this.snackBar.showSnackBar(res.message, 'Cerrar', 'success')
+            if (this.accountType === 'user') {
+              this.router.navigate(['users-config'])
+            } else {
+              this.router.navigate(['home'])
+            }
           }
           this.waitting = false
           /* let data: Dialog = {
@@ -104,9 +113,11 @@ export class SignUpComponent implements OnInit {
         case 'client':
           this.signUpSvc.signUp(this.user, 'client').subscribe(observer)
           break;
-      
-        default:
+        case 'customer':
           this.signUpSvc.signUp(this.user, 'customer').subscribe(observer)
+          break;
+        default:
+          this.signUpSvc.signUp(this.user, 'user').subscribe(observer)
           break;
       }
     }

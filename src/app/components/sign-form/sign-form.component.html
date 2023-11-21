@@ -67,7 +67,7 @@
         </form>
 
         <!-- Sign Up Form User -->
-        <form *ngIf="accountType === 'customer'" class="example-form" [formGroup]="signUpForm" (ngSubmit)="sendForm()">
+        <form *ngIf="accountType === 'user'" class="example-form" [formGroup]="signUpForm" (ngSubmit)="sendForm()">
             <mat-form-field class="example-full-width">
                 <mat-label>Nombre</mat-label>
                 <input matInput placeholder="Nombre" formControlName="name">
@@ -80,9 +80,12 @@
                 <mat-label>Correo</mat-label>
                 <input matInput placeholder="Correo" formControlName="email">
             </mat-form-field>
-            <mat-form-field class="example-full-width" matTooltip="seleccionar role del nuevo usuario">
-                <mat-label>Correo</mat-label>
-                <input matInput placeholder="Correo" formControlName="email">
+            <mat-form-field class="example-full-width">
+                <mat-label>Seleccione el role del usuario</mat-label>
+                <mat-select formControlName="role" required>
+                    <mat-option>--</mat-option>
+                    <mat-option *ngFor="let role of roles" [value]="role._id">{{role.role}}</mat-option>
+                </mat-select>
             </mat-form-field>
             <mat-form-field class="example-full-width">
                 <mat-label>Contraseña</mat-label>
@@ -175,7 +178,8 @@
                     </mat-form-field>
                     <mat-form-field class="example-full-width">
                         <mat-label>Contraseña</mat-label>
-                        <input matInput [type]="hide ? 'password' : 'text'" placeholder="Contraseña" formControlName="password"
+                        <input matInput [type]="hide ? 'password' : 'text'" placeholder="Contraseña"
+                            formControlName="password"
                             matTooltip="Al menos 8 caracteres, una mayúscula, una minúscula, un número y un caracter especial (!@#$...etc.)">
                         <button mat-icon-button type="button" matSuffix (click)="hide = !hide"
                             [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
@@ -194,8 +198,9 @@
             </mat-step>
         </mat-stepper>
         <div *ngIf="accountType === 'client'" class="buttons-container">
-            <button [ngClass]="{'disabled': signUpForm.invalid, 'success': !signUpForm.invalid}" mat-raised-button
-                [disabled]="signUpForm.invalid" (click)="sendForm()">Crear Cuenta</button>
+            <button
+                [ngClass]="{'disabled': signUpForm.invalid && signUpFormClient.invalid, 'success': !signUpForm.invalid && !signUpFormClient.invalid}"
+                mat-raised-button [disabled]="signUpForm.invalid" (click)="sendForm()">Crear Cuenta</button>
             <button class="cancel" mat-raised-button routerLink="/home">Cancelar</button>
             <br>
             <a mat-button routerLink="/sign-in">Cuenta Existente</a>
