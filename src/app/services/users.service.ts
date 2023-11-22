@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 declare type UserType = 'customers' | 'clients' | 'users'
@@ -14,8 +14,11 @@ export class UsersService {
 
   constructor(private httpClient: HttpClient) { }
 
-  getUsers(userType: UserType): Observable<any> {
-    return this.httpClient.get<any>(`${this.apiLink2}/${userType}`)
+  getUsers(userType: UserType, limit: any, skip: any): Observable<any> {
+    let params = new HttpParams()
+      .set('limit', limit)
+      .set('skip', skip);
+    return this.httpClient.get<any>(`${this.apiLink2}/${userType}`, { params })
   }
 
   getUser(id: string): Observable<any> {

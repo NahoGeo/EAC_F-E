@@ -6,18 +6,18 @@
     <button mat-raised-button routerLink="/sign-up/user"><mat-icon>add</mat-icon>Crear usuario nuevo</button>
     <!-- users table -->
     <h4 *ngIf="dataUsersSource.length > 0">Lista de usuarios</h4>
-    <app-table *ngIf="dataUsersSource.length > 0" [displayedColumns]="displayedUsersColumns" [columns]="usersColums"
-        [dataSource]="dataUsersSource" (clickAction)="activateEdit($event)"></app-table>
+    <app-table *ngIf="dataUsersSource.length > 0" [length]="arrayUsersLength" [displayedColumns]="displayedUsersColumns" [columns]="usersColums"
+        [dataSource]="dataUsersSource" (clickAction)="activateEdit($event)" (pageMovement)="fillUsers($event)"></app-table>
     <br>
     <!-- customerstable -->
     <h4 *ngIf="dataCustomersSource.length > 0">Lista de Clientes Individuales</h4>
-    <app-table *ngIf="dataCustomersSource.length > 0" [displayedColumns]="displayedCustomersColumns"
-        [columns]="customersColums" [dataSource]="dataCustomersSource" (clickAction)="activateEdit($event)"></app-table>
+    <app-table *ngIf="dataCustomersSource.length > 0" [length]="arrayCustomersLength" [displayedColumns]="displayedCustomersColumns"
+        [columns]="customersColums" [dataSource]="dataCustomersSource" (clickAction)="activateEdit($event)" (pageMovement)="fillCustomers($event)"></app-table>
     <br>
     <!-- clients table -->
     <h4 *ngIf="dataClientsSource.length > 0">Lista de Clientes Empresariales</h4>
-    <app-table *ngIf="dataClientsSource.length > 0" [displayedColumns]="displayedClientsColumns"
-        [columns]="clientsColums" [dataSource]="dataClientsSource" (clickAction)="activateEdit($event)"></app-table>
+    <app-table *ngIf="dataClientsSource.length > 0" [length]="arrayClientsLength" [displayedColumns]="displayedClientsColumns"
+        [columns]="clientsColums" [dataSource]="dataClientsSource" (clickAction)="activateEdit($event)" (pageMovement)="fillClients($event)"></app-table>
 </div>
 
 <div *ngIf="editUser" class="user-container">

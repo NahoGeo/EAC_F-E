@@ -4,7 +4,6 @@ import { Customer } from 'src/app/interfaces/customer';
 import { Response } from 'src/app/interfaces/response';
 import { User } from 'src/app/interfaces/user';
 import { ApiService } from 'src/app/services/api.service';
-import { SingUpService } from 'src/app/services/sign/sing-up.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
 import { UsersService } from 'src/app/services/users.service';
 
@@ -26,32 +25,34 @@ export class UsersConfigComponent implements OnInit {
 
   userToEdit: User = {
     name: '',
-    lastname:'',
-    email:'',
-    role:''
+    lastname: '',
+    email: '',
+    role: ''
   }
   roles!: Array<any>
 
   usersList: Array<User> = []
+  arrayUsersLength!: number
   displayedUsersColumns: Array<string> = [];
   usersColumnsNames: Array<string> = []
   dataUsersSource: Array<User> = [];
   usersColums: Array<Column> = []
 
   customersList: Array<Customer> = []
+  arrayCustomersLength!: number
   displayedCustomersColumns: Array<string> = [];
   customersColumnsNames: Array<string> = []
   dataCustomersSource: Array<Customer> = [];
   customersColums: Array<Column> = []
 
   clientsList: Array<Client> = []
+  arrayClientsLength!: number
   displayedClientsColumns: Array<string> = [];
   clientsColumnsNames: Array<string> = []
   dataClientsSource: Array<Client> = [];
   clientsColums: Array<Column> = []
 
   constructor(
-    private singnUpSvc: SingUpService,
     private usersSvc: UsersService,
     private apiSvc: ApiService,
     private snack: SnackBarService
@@ -59,41 +60,13 @@ export class UsersConfigComponent implements OnInit {
 
   ngOnInit(): void {
     this.fillUsers()
+    this.fillCustomers()
+    this.fillClients()
   }
 
-  fillUsers() {
+  fillUsers(paginator?: any) {
+    paginator = paginator ? paginator : { limit: 1, skip: 0 }
     this.waiting = true
-    let clientObserver = {
-      next: (res: Response) => {
-        if (res.error) {
-          this.snack.showSnackBar(res.message, 'cerrar', 'error')
-          this.waiting = false
-        } else {
-          this.clientsList = res.data
-          this.generateClientsTables()
-        }
-      },
-      error: (err: any) => {
-        console.error(err)
-        this.waiting = false
-      }
-    }
-    let customerObserver = {
-      next: (res: Response) => {
-        if (res.error) {
-          this.snack.showSnackBar(res.message, 'cerrar', 'error')
-          this.waiting = false
-        } else {
-          this.customersList = res.data
-          this.usersSvc.getUsers('clients').subscribe(clientObserver)
-          this.generateCustomersTables()
-        }
-      },
-      error: (err: any) => {
-        console.error(err)
-        this.waiting = false
-      }
-    }
     let userObserver = {
       next: (res: Response) => {
         if (res.error) {
@@ -101,7 +74,7 @@ export class UsersConfigComponent implements OnInit {
           this.waiting = false
         } else {
           this.usersList = res.data
-          this.usersSvc.getUsers('customers').subscribe(customerObserver)
+          this.arrayUsersLength = res.length
           this.generateUsersTables()
         }
       },
@@ -110,8 +83,49 @@ export class UsersConfigComponent implements OnInit {
         this.waiting = false
       }
     }
-
-    this.usersSvc.getUsers('users').subscribe(userObserver)
+    this.usersSvc.getUsers('users', paginator.limit, paginator.skip).subscribe(userObserver)
+  }
+  fillCustomers(paginator?: any) {
+    paginator = paginator ? paginator : { limit: 10, skip: 0 }
+    this.waiting = true
+    let customerObserver = {
+      next: (res: Response) => {
+        if (res.error) {
+          this.snack.showSnackBar(res.message, 'cerrar', 'error')
+          this.waiting = false
+        } else {
+          this.customersList = res.data
+          this.arrayCustomersLength = res.length
+          this.generateCustomersTables()
+        }
+      },
+      error: (err: any) => {
+        console.error(err)
+        this.waiting = false
+      }
+    }
+    this.usersSvc.getUsers('customers', paginator.limit, paginator.skip).subscribe(customerObserver)
+  }
+  fillClients(paginator?: any) {
+    paginator = paginator ? paginator : { limit: 10, skip: 0 }
+    this.waiting = true
+    let clientObserver = {
+      next: (res: Response) => {
+        if (res.error) {
+          this.snack.showSnackBar(res.message, 'cerrar', 'error')
+          this.waiting = false
+        } else {
+          this.clientsList = res.data
+          this.arrayClientsLength = res.length
+          this.generateClientsTables()
+        }
+      },
+      error: (err: any) => {
+        console.error(err)
+        this.waiting = false
+      }
+    }
+    this.usersSvc.getUsers('clients', paginator.limit, paginator.skip).subscribe(clientObserver)
   }
 
   generateUsersTables() {
@@ -149,6 +163,7 @@ export class UsersConfigComponent implements OnInit {
     ];
     this.dataUsersSource = this.usersList;
     this.displayedUsersColumns = this.usersColums.map(c => c.columnDef);
+    this.waiting = false
   }
 
   generateCustomersTables() {
@@ -181,6 +196,7 @@ export class UsersConfigComponent implements OnInit {
     ];
     this.dataCustomersSource = this.customersList;
     this.displayedCustomersColumns = this.customersColums.map(c => c.columnDef);
+    this.waiting = false
   }
 
   generateClientsTables() {
@@ -224,7 +240,6 @@ export class UsersConfigComponent implements OnInit {
     ];
     this.dataClientsSource = this.clientsList;
     this.displayedClientsColumns = this.clientsColums.map(c => c.columnDef);
-    
     this.waiting = false
   }
 
@@ -235,7 +250,7 @@ export class UsersConfigComponent implements OnInit {
       next: (res: Response) => {
         if (res.error) {
           this.snack.showSnackBar(res.message, 'Cerrar', 'error')
-        }else{
+        } else {
           this.userToEdit = res.data
           this.getRoles()
         }

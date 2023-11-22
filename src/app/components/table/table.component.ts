@@ -1,11 +1,8 @@
-import { Component, Input, Output, ViewChild, OnInit, AfterViewInit, EventEmitter } from '@angular/core';
+import { Component, Input, Output, ViewChild, OnInit, AfterViewInit, EventEmitter, ChangeDetectorRef } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatSort, Sort } from '@angular/material/sort';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
-import { MatPaginator } from '@angular/material/paginator';
-import { User } from 'src/app/interfaces/user';
-import { Client } from 'src/app/interfaces/client';
-import { Customer } from 'src/app/interfaces/customer';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-table',
@@ -18,13 +15,44 @@ export class TableComponent implements OnInit, AfterViewInit {
   @Input() columns: Array<any> = []
   @Input() dataSource: any = []
 
-  @Output() pageMovement = new EventEmitter<any>()
-  @Output() clickAction = new EventEmitter<any>()
 
-  constructor(private _liveAnnouncer: LiveAnnouncer) { }
+  @Output() clickAction = new EventEmitter<any>()
+  @Output() pageMovement = new EventEmitter<any>()
+
+  //variables y funciones para el paginador
+  @Input() length!: number;
+  pageSize = 10;
+  pageIndex = 0;
+  pageSizeOptions = [10, 25, 50];
+  showPageSizeOptions = true;
+
+  handlePageEvent(e: PageEvent) {
+    console.log(e)
+    //this.length = e.length;
+    this.pageSize = e.pageSize;
+    this.pageIndex = e.pageIndex;
+    this.callNext()
+  }
+
+  setPageSizeOptions(setPageSizeOptionsInput: string) {
+    if (setPageSizeOptionsInput) {
+      this.pageSizeOptions = setPageSizeOptionsInput.split(',').map(str => +str);
+    }
+  }
+
+  callNext() {
+    let limit
+    let skip
+    limit = this.pageSize
+    skip = this.pageSize * this.pageIndex
+    this.pageMovement.emit({limit, skip})
+    this.cdr.detectChanges()
+  }
+  //final de las variables y funciones del paginador
+
+  constructor(private _liveAnnouncer: LiveAnnouncer, private cdr: ChangeDetectorRef) { }
 
   @ViewChild(MatSort) sort!: MatSort;
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
 
   ngOnInit(): void {
     this.dataSource = new MatTableDataSource(this.dataSource);
@@ -32,7 +60,6 @@ export class TableComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     this.dataSource.sort = this.sort;
-    this.dataSource.paginator = this.paginator;
   }
 
   /** Announce the change in sort state for assistive technology. */
@@ -56,5 +83,7 @@ export class TableComponent implements OnInit, AfterViewInit {
   rowClicked(id: string) {
     this.clickAction.emit(id)
   }
+
+  
 
 }

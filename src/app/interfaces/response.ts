@@ -3,4 +3,5 @@ export interface Response {
     error: boolean
     data: any
     status: number
+    length: number
 }
