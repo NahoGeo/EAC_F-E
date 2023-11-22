@@ -72,9 +72,9 @@ export class SignFormComponent implements OnInit {
     if (this.accountType === 'customer') {
 
       user = {
-        name: this.signUpForm.controls.name.value!,
-        lastname: this.signUpForm.controls.lastname.value!,
-        email: this.signUpForm.controls.email.value!,
+        name: this.signUpForm.controls.name.value?.trim(),
+        lastname: this.signUpForm.controls.lastname.value?.trim(),
+        email: this.signUpForm.controls.email.value!.trim().toLowerCase(),
         password: this.signUpForm.controls.password.value!
       }
 
@@ -83,11 +83,11 @@ export class SignFormComponent implements OnInit {
     } else if (this.accountType === 'client') {
 
       user = {
-        companyName: this.signUpFormClient.controls.companyName.value!,
-        companyEmail: this.signUpFormClient.controls.companyEmail.value!,
-        name: this.signUpForm.controls.name.value!,
-        lastname: this.signUpForm.controls.lastname.value!,
-        email: this.signUpForm.controls.email.value!,
+        companyName: this.signUpFormClient.controls.companyName.value?.trim(),
+        companyEmail: this.signUpFormClient.controls.companyEmail.value?.trim(),
+        name: this.signUpForm.controls.name.value?.trim(),
+        lastname: this.signUpForm.controls.lastname.value?.trim(),
+        email: this.signUpForm.controls.email.value!.trim().toLowerCase(),
         password: this.signUpForm.controls.password.value!
       }
 
@@ -97,11 +97,11 @@ export class SignFormComponent implements OnInit {
     } else if (this.accountType === 'user') {
 
       user = {
-        name: this.signUpForm.controls.name.value!,
-        lastname: this.signUpForm.controls.lastname.value!,
-        email: this.signUpForm.controls.email.value!,
+        name: this.signUpForm.controls.name.value?.trim(),
+        lastname: this.signUpForm.controls.lastname.value?.trim(),
+        email: this.signUpForm.controls.email.value!.trim().toLowerCase(),
         password: this.signUpForm.controls.password.value!,
-        role: this.signUpForm.controls.role.value!
+        role: this.signUpForm.controls.role.value?.trim()
       }
 
 
@@ -110,7 +110,7 @@ export class SignFormComponent implements OnInit {
     } else {
 
       user = {
-        email: this.signInForm.controls.email.value!,
+        email: this.signInForm.controls.email.value!.trim().toLowerCase(),
         password: this.signInForm.controls.password.value!
       }
       let accountTypeSelected = this.signInForm.controls.accountSelectType.value!
