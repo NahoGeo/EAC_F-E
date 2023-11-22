@@ -19,6 +19,7 @@ export class TableComponent implements OnInit, AfterViewInit {
   @Input() dataSource: any = []
 
   @Output() pageMovement = new EventEmitter<any>()
+  @Output() clickAction = new EventEmitter<any>()
 
   constructor(private _liveAnnouncer: LiveAnnouncer) { }
 
@@ -50,6 +51,10 @@ export class TableComponent implements OnInit, AfterViewInit {
   applyFilter(e: Event) {
     const filterValue = (e.target as HTMLInputElement).value;
     this.dataSource.filter = filterValue.trim().toLowerCase();
+  }
+
+  rowClicked(id: string) {
+    this.clickAction.emit(id)
   }
 
 }

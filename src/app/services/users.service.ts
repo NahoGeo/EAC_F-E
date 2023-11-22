@@ -17,4 +17,8 @@ export class UsersService {
   getUsers(userType: UserType): Observable<any> {
     return this.httpClient.get<any>(`${this.apiLink2}/${userType}`)
   }
+
+  getUser(id: string): Observable<any> {
+    return this.httpClient.get<any>(`${this.apiLink2}/users/${id}`)
+  }
 }

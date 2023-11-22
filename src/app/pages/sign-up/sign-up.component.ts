@@ -54,7 +54,7 @@ export class SignUpComponent implements OnInit {
     this.route.paramMap.subscribe(paramsObserver);
 
     if (this.accountType === 'user') {
-      let snackObserver = {
+      let observer = {
         next: (res: any) => {
           if (res.error) {
             this.snackBar.showSnackBar(res.message, 'Cerrar', 'error')
@@ -67,7 +67,7 @@ export class SignUpComponent implements OnInit {
           this.snackBar.showSnackBar('Error en el servidor', 'Cerrar', 'error')
         }
       }
-      this.apiSvc.getRoles().subscribe(snackObserver)
+      this.apiSvc.getRoles().subscribe(observer)
     }
   }
 

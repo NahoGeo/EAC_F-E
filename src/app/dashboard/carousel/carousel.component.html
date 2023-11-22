@@ -29,7 +29,7 @@
     <div class="internal-content">
         <mat-card>
             <mat-card-header>
-                <img *ngIf="carouselToEdit.imgUrl" class="card-img" [src]="carouselToEdit.imgUrl"
+                <img mat-card-image *ngIf="carouselToEdit.imgUrl" class="card-img" [src]="carouselToEdit.imgUrl"
                     [alt]="carouselToEdit.title">
                 <button *ngIf="!carouselToEdit.imgUrl" mat-raised-button (click)="selectImg(inputField)">Seleccionar
                     imagen</button>

@@ -3,6 +3,7 @@ import { Client } from 'src/app/interfaces/client';
 import { Customer } from 'src/app/interfaces/customer';
 import { Response } from 'src/app/interfaces/response';
 import { User } from 'src/app/interfaces/user';
+import { ApiService } from 'src/app/services/api.service';
 import { SingUpService } from 'src/app/services/sign/sing-up.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
 import { UsersService } from 'src/app/services/users.service';
@@ -21,6 +22,15 @@ declare type Column = {
 export class UsersConfigComponent implements OnInit {
 
   waiting = false
+  editUser = false
+
+  userToEdit: User = {
+    name: '',
+    lastname:'',
+    email:'',
+    role:''
+  }
+  roles!: Array<any>
 
   usersList: Array<User> = []
   displayedUsersColumns: Array<string> = [];
@@ -43,6 +53,7 @@ export class UsersConfigComponent implements OnInit {
   constructor(
     private singnUpSvc: SingUpService,
     private usersSvc: UsersService,
+    private apiSvc: ApiService,
     private snack: SnackBarService
   ) { }
 
@@ -54,7 +65,6 @@ export class UsersConfigComponent implements OnInit {
     this.waiting = true
     let clientObserver = {
       next: (res: Response) => {
-        console.log(res)
         if (res.error) {
           this.snack.showSnackBar(res.message, 'cerrar', 'error')
           this.waiting = false
@@ -64,13 +74,12 @@ export class UsersConfigComponent implements OnInit {
         }
       },
       error: (err: any) => {
-        console.log(err)
+        console.error(err)
         this.waiting = false
       }
     }
     let customerObserver = {
       next: (res: Response) => {
-        console.log(res)
         if (res.error) {
           this.snack.showSnackBar(res.message, 'cerrar', 'error')
           this.waiting = false
@@ -81,13 +90,12 @@ export class UsersConfigComponent implements OnInit {
         }
       },
       error: (err: any) => {
-        console.log(err)
+        console.error(err)
         this.waiting = false
       }
     }
     let userObserver = {
       next: (res: Response) => {
-        console.log(res)
         if (res.error) {
           this.snack.showSnackBar(res.message, 'cerrar', 'error')
           this.waiting = false
@@ -98,7 +106,7 @@ export class UsersConfigComponent implements OnInit {
         }
       },
       error: (err: any) => {
-        console.log(err)
+        console.error(err)
         this.waiting = false
       }
     }
@@ -133,6 +141,11 @@ export class UsersConfigComponent implements OnInit {
         header: 'Teléfono',
         cell: (element: User) => `${element.phoneNumber}`,
       },
+      {
+        columnDef: 'role',
+        header: 'Role',
+        cell: (element: User) => `${element.role.role}`,
+      }
     ];
     this.dataUsersSource = this.usersList;
     this.displayedUsersColumns = this.usersColums.map(c => c.columnDef);
@@ -213,6 +226,51 @@ export class UsersConfigComponent implements OnInit {
     this.displayedClientsColumns = this.clientsColums.map(c => c.columnDef);
     
     this.waiting = false
+  }
+
+  activateEdit(e: string) {
+    this.waiting = true
+    this.editUser = true
+    let observer = {
+      next: (res: Response) => {
+        if (res.error) {
+          this.snack.showSnackBar(res.message, 'Cerrar', 'error')
+        }else{
+          this.userToEdit = res.data
+          this.getRoles()
+        }
+      }
+    }
+    this.usersSvc.getUser(e).subscribe(observer)
+  }
+
+  getRoles() {
+    let observer = {
+      next: (res: any) => {
+        if (res.error) {
+          this.snack.showSnackBar(res.message, 'Cerrar', 'error')
+        } else {
+          this.roles = res.data
+        }
+        this.waiting = false
+      },
+      error: (err: any) => {
+        console.error('error recibido del servidor', err)
+        this.waiting = false
+        this.snack.showSnackBar('Error en el servidor', 'Cerrar', 'error')
+      }
+    }
+    this.apiSvc.getRoles().subscribe(observer)
+  }
+
+  restartEdit() {
+    this.editUser = false
+    this.userToEdit = {
+      name: '',
+      lastname: '',
+      email: '',
+      role: ''
+    }
   }
 
 }

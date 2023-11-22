@@ -1,3 +1,8 @@
+declare type UserRole = {
+    _id: string,
+    role: string
+} | string
+
 export interface User {
     _id?: string
     name?: string
@@ -5,5 +10,5 @@ export interface User {
     email: string
     password?: string
     phoneNumber?: string
-    role?: string
+    role?: UserRole | any
 }

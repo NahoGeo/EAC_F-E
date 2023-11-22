@@ -10,7 +10,7 @@
         <th mat-header-cell *matHeaderCellDef mat-sort-header>
             {{column.header}}
         </th>
-        <td mat-cell *matCellDef="let row">
+        <td mat-cell *matCellDef="let row" (click)="rowClicked(row._id)">
             {{column.cell(row)}}
         </td>
     </ng-container>

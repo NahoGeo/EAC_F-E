@@ -2,18 +2,43 @@
 <app-dashboard-navbar></app-dashboard-navbar>
 <h3>Manejo de Usuarios</h3>
 
-<button mat-raised-button routerLink="/sign-up/user"><mat-icon>add</mat-icon>Crear usuario nuevo</button>
-<!-- users table -->
-<h4 *ngIf="dataUsersSource.length > 0">Lista de usuarios</h4>
-<app-table *ngIf="dataUsersSource.length > 0" [displayedColumns]="displayedUsersColumns" [columns]="usersColums"
-    [dataSource]="dataUsersSource"></app-table>
-<br>
-<!-- customerstable -->
-<h4 *ngIf="dataCustomersSource.length > 0">Lista de Clientes Individuales</h4>
-<app-table *ngIf="dataCustomersSource.length > 0" [displayedColumns]="displayedCustomersColumns" [columns]="customersColums"
-    [dataSource]="dataCustomersSource"></app-table>
-<br>
-<!-- clients table -->
-<h4 *ngIf="dataClientsSource.length > 0">Lista de Clientes Empresariales</h4>
-<app-table *ngIf="dataClientsSource.length > 0" [displayedColumns]="displayedClientsColumns" [columns]="clientsColums"
-    [dataSource]="dataClientsSource"></app-table>
+<div *ngIf="!editUser">
+    <button mat-raised-button routerLink="/sign-up/user"><mat-icon>add</mat-icon>Crear usuario nuevo</button>
+    <!-- users table -->
+    <h4 *ngIf="dataUsersSource.length > 0">Lista de usuarios</h4>
+    <app-table *ngIf="dataUsersSource.length > 0" [displayedColumns]="displayedUsersColumns" [columns]="usersColums"
+        [dataSource]="dataUsersSource" (clickAction)="activateEdit($event)"></app-table>
+    <br>
+    <!-- customerstable -->
+    <h4 *ngIf="dataCustomersSource.length > 0">Lista de Clientes Individuales</h4>
+    <app-table *ngIf="dataCustomersSource.length > 0" [displayedColumns]="displayedCustomersColumns"
+        [columns]="customersColums" [dataSource]="dataCustomersSource" (clickAction)="activateEdit($event)"></app-table>
+    <br>
+    <!-- clients table -->
+    <h4 *ngIf="dataClientsSource.length > 0">Lista de Clientes Empresariales</h4>
+    <app-table *ngIf="dataClientsSource.length > 0" [displayedColumns]="displayedClientsColumns"
+        [columns]="clientsColums" [dataSource]="dataClientsSource" (clickAction)="activateEdit($event)"></app-table>
+</div>
+
+<div *ngIf="editUser" class="user-container">
+    <mat-card>
+        <mat-card-header class="header-container">
+            <mat-card-title class="card-header-text">
+                <b>
+                    {{userToEdit.name}} {{userToEdit.lastname}}
+                </b>
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <p> {{userToEdit.email}} </p>
+            <mat-select [value]="userToEdit.role._id">
+                <mat-option *ngFor="let role of roles" [value]="role._id"> {{role.role}} </mat-option>
+            </mat-select>
+        </mat-card-content>
+        <mat-card-actions>
+            <button mat-raised-button class="success">Editar Role</button>
+            <button mat-raised-button class="cancel">Eliminar</button>
+            <button mat-raised-button class="cancel" (click)="restartEdit()">cancelar</button>
+        </mat-card-actions>
+    </mat-card>
+</div>

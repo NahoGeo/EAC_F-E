@@ -1,7 +1,38 @@
-h3{
+h3 {
     text-align: center;
 }
 
-h4{
+h4 {
     text-align: center;
+}
+
+button {
+    margin-left: 10px;
+    z-index: 0;
+}
+
+.user-container{
+    max-width: 50vw;
+}
+
+mat-card-title{
+    justify-content: center;
+}
+
+.success {
+  background-color: #f06625 !important;
+  color: whitesmoke !important;
+}
+
+.cancel {
+  background-color: lighten(#e3242a, 10%) !important;
+  color: whitesmoke !important;
+}
+
+.disabled {
+  background-color: lighten(#f06625, 10%) !important;
+}
+
+mat-card-actions {
+  margin-top: auto;
 }
