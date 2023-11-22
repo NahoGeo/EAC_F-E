@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+declare type Key = 'user'
 
 @Injectable({
   providedIn: 'root'
@@ -7,7 +8,7 @@ export class LocalStorageService {
 
   constructor() { }
 
-  save(key: string, value: any) {
+  save(key: Key, value: any) {
     value = JSON.stringify(value)
     localStorage.setItem(key, value)
   }

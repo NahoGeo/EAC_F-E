@@ -38,15 +38,13 @@ export class SignInComponent {
     this.waitting = true
     this.user = e.user
     let userType = e.accountTypeSelected
-    console.log('se recibe: ', e)
     let observer = {
       next: (res: Response) => {
-        console.log('respuesta del server', res)
         if(res.error){
-          console.log(res.data)
+          console.error(res.data)
           this.snackBarSvc.showSnackBar(res.message, 'cerrar', 'error')
         }else{
-          this.storageSvc.save('', res.data)
+          this.storageSvc.save('user', res.data)
           this.snackBarSvc.showSnackBar(res.message, 'cerrar', 'success')
         }
         this.waitting = false
