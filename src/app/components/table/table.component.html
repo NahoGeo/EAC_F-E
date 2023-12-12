@@ -1,7 +1,10 @@
 <div class="form-field-container">
     <mat-form-field class="form-field">
-        <mat-label>Filter</mat-label>
-        <input matInput (keyup)="applyFilter($event)" #input>
+        <mat-label>Buscar</mat-label>
+        <input matInput #inputBar [(ngModel)]="filter">
+        <button mat-icon-button type="button" matSuffix (click)="applyFilter()">
+            <mat-icon>search</mat-icon>
+        </button>
     </mat-form-field>
 </div>
 <!-- users table -->
@@ -10,7 +13,7 @@
         <th mat-header-cell *matHeaderCellDef mat-sort-header>
             {{column.header}}
         </th>
-        <td mat-cell *matCellDef="let row" (click)="rowClicked(row._id)">
+        <td mat-cell *matCellDef="let row" [ngClass]="row.role ? 'hover-row': ''" (click)="rowClicked(row._id)">
             {{column.cell(row)}}
         </td>
     </ng-container>

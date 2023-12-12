@@ -6,7 +6,6 @@ import { AppRoutingModule } from '../app-routing.module';
 //Components Imports
 import { ComponentsModule } from '../components/components.module';
 import { HomeConfigComponent } from './home-config/home-config.component';
-import { CarouselComponent } from './carousel/carousel.component';
 import { UsersConfigComponent } from './users-config/users-config.component';
 //Material Design Imports
 import { MatCardModule } from '@angular/material/card';
@@ -17,14 +16,15 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { MatSelectModule } from '@angular/material/select';
+import { ProductsConfigComponent } from './products-config/products-config.component';
 
 
 
 @NgModule({
   declarations: [
     HomeConfigComponent,
-    CarouselComponent,
-    UsersConfigComponent
+    UsersConfigComponent,
+    ProductsConfigComponent
   ],
   imports: [
     CommonModule,

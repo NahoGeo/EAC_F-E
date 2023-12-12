@@ -1,0 +1,62 @@
+<app-spiner *ngIf="waiting"></app-spiner>
+<app-dashboard-navbar></app-dashboard-navbar>
+<h3>Configuraciones de la página principal</h3>
+
+<div *ngIf="productImgs && productImgs.length > 0 && !edit && !createNew" class="products-container">
+    <mat-card *ngFor="let productImg of productImgs">
+        <img mat-card-image class="card-img" [src]="productImg.imgUrl" [alt]="productImg.title">
+        <mat-card-header class="header-container">
+            <mat-card-title class="card-header-text">
+                <b>
+                    {{productImg.title}}
+                </b>
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <p> {{productImg.description}} </p>
+        </mat-card-content>
+        <mat-card-actions>
+            <button mat-raised-button class="success" (click)="setValues(productImg._id)">Editar</button>
+            <button mat-raised-button class="cancel" (click)="deleteProduct(productImg._id)">Eliminar</button>
+        </mat-card-actions>
+    </mat-card>
+    <button mat-fab (click)="createNew = true" class="add-btn" aria-label="Example icon button with a add icon">
+        <mat-icon>add</mat-icon>
+    </button>
+</div>
+
+<div *ngIf="!waiting && (edit || createNew || (productImgs && productImgs.length < 1))" class="max-content">
+    <div class="internal-content">
+        <mat-card>
+            <mat-card-header>
+                <img mat-card-image *ngIf="productToEdit.imgUrl" class="card-img create-edit-img"
+                    [src]="productToEdit.imgUrl" [alt]="productToEdit.title">
+                <input #inputField type="file" hidden (change)="setImage($event)">
+            </mat-card-header>
+            <mat-card-content>
+                <button *ngIf="!productToEdit.imgUrl || edit" mat-raised-button
+                    (click)="selectImg(inputField)">Seleccionar
+                    imagen</button>
+                <form class="example-form" [formGroup]="productForm">
+                    <mat-form-field class="example-full-width">
+                        <mat-label>Título</mat-label>
+                        <input matInput placeholder="Título" formControlName="title">
+                    </mat-form-field>
+                    <mat-form-field class="example-full-width">
+                        <mat-label>Decripción</mat-label>
+                        <textarea matInput placeholder="Descripción" formControlName="description"></textarea>
+                    </mat-form-field>
+                </form>
+            </mat-card-content>
+            <mat-card-actions>
+                <button *ngIf="edit" mat-stroked-button (click)="saveProduct()"
+                    [class]="productForm.invalid ? 'disabled' : 'success'"
+                    [disabled]="productForm.invalid">Editar</button>
+                <button *ngIf="createNew || (productImgs && productImgs.length < 1)" mat-stroked-button
+                    (click)="saveProduct()" [class]="productForm.invalid ? 'disabled' : 'success'"
+                    [disabled]="productForm.invalid">Crear</button>
+                <button (click)="restartValues()" mat-stroked-button type="button" class="cancel">cancelar</button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+</div>

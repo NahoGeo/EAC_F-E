@@ -3,7 +3,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home.component';
 import { SignInComponent } from './pages/sign-in/sign-in.component';
 import { SignUpComponent } from './pages/sign-up/sign-up.component';
-import { CarouselComponent } from './dashboard/carousel/carousel.component';
 import { ProductsComponent } from './pages/products/products.component';
 import { GaleryComponent } from './pages/galery/galery.component';
 import { AboutComponent } from './pages/about/about.component';
@@ -12,6 +11,7 @@ import { DashboardComponent } from './dashboard/dashboard/dashboard.component';
 import { SelectAccountComponent } from './pages/select-account/select-account.component';
 import { HomeConfigComponent } from './dashboard/home-config/home-config.component';
 import { UsersConfigComponent } from './dashboard/users-config/users-config.component';
+import { ProductsConfigComponent } from './dashboard/products-config/products-config.component';
 
 const routes: Routes = [
   //Pages Routes
@@ -57,12 +57,12 @@ const routes: Routes = [
     component: HomeConfigComponent
   },
   {
-    path: 'carousel',
-    component: CarouselComponent
-  },
-  {
     path: 'users-config',
     component: UsersConfigComponent
+  },
+  {
+    path: 'products-config',
+    component: ProductsConfigComponent
   },
   //Config Routes Path
   {

@@ -13,8 +13,12 @@ export class LocalStorageService {
     localStorage.setItem(key, value)
   }
 
-  getItem(key: string) {
+  getItem(key: Key) {
     let item = localStorage.getItem(key)
     return JSON.parse(item!)
+  }
+
+  deleteItem(key: Key) {
+    localStorage.removeItem(key)
   }
 }

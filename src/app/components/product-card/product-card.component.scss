@@ -1,0 +1,33 @@
+mat-card {
+    max-width: fit-content;
+
+    mat-card-actions {
+        display: grid;
+    }
+}
+
+.card-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+}
+
+button {
+    margin: 0px 0px 5px 0px;
+    z-index: 0;
+}
+
+.success {
+    background-color: #0f74bd; //darken($color: #0f74bd, $amount: 10%)
+    color: whitesmoke !important;
+}
+
+.check {
+    background-color: #8dc63e;
+    color: whitesmoke !important;
+}
+
+
+mat-card-actions {
+    margin-top: 10px;
+}

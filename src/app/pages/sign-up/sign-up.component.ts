@@ -4,8 +4,10 @@ import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 import { DialogComponent } from 'src/app/components/dialog/dialog.component';
 import { Dialog } from 'src/app/interfaces/dialog';
 import { User } from 'src/app/interfaces/user';
+import { UserType } from 'src/app/interfaces/user-type';
 import { ApiService } from 'src/app/services/api.service';
 import { DialogService } from 'src/app/services/dialog.service';
+import { LocalStorageService } from 'src/app/services/local-storage.service';
 import { SingUpService } from 'src/app/services/sign/sing-up.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
 
@@ -27,7 +29,7 @@ export class SignUpComponent implements OnInit {
 
   roles!: Array<any>
 
-  accountType!: string | null
+  accountType!: UserType | string
 
   confirmPassword: any
 
@@ -39,13 +41,14 @@ export class SignUpComponent implements OnInit {
     private snackBar: SnackBarService,
     private route: ActivatedRoute,
     private router: Router,
-    private apiSvc: ApiService
+    private apiSvc: ApiService,
+    private storage: LocalStorageService
   ) { }
 
   ngOnInit(): void {
     let paramsObserver = {
       next: (res: ParamMap) => {
-        this.accountType = res.get('account-type')
+        this.accountType = res.get('account-type')!
       },
       error: (err: any) => {
         console.error('error recibido del servidor', err)
@@ -54,12 +57,19 @@ export class SignUpComponent implements OnInit {
     this.route.paramMap.subscribe(paramsObserver);
 
     if (this.accountType === 'user') {
+      let userStored = this.storage.getItem('user')
       let observer = {
         next: (res: any) => {
           if (res.error) {
             this.snackBar.showSnackBar(res.message, 'Cerrar', 'error')
           } else {
             this.roles = res.data
+            if (userStored && userStored.role.role === 'superuser') {
+              this.roles = this.roles.filter(userRole => { return userRole.role !== 'admin' })
+            }
+            if (userStored && userStored.role.role === 'user') {
+              this.roles = this.roles.filter(userRole => { return userRole.role !== 'admin' && userRole.role !== 'superuser' })
+            }
           }
         },
         error: (err: any) => {
@@ -109,17 +119,7 @@ export class SignUpComponent implements OnInit {
           this.waitting = false
         }
       }
-      switch (this.accountType) {
-        case 'client':
-          this.signUpSvc.signUp(this.user, 'client').subscribe(observer)
-          break;
-        case 'customer':
-          this.signUpSvc.signUp(this.user, 'customer').subscribe(observer)
-          break;
-        default:
-          this.signUpSvc.signUp(this.user, 'user').subscribe(observer)
-          break;
-      }
+      this.signUpSvc.signUp(this.user, this.accountType!).subscribe(observer)
     }
   }
 

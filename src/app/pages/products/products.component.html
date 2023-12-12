@@ -1,2 +1,6 @@
 <app-navbar></app-navbar>
-<p>products works!</p>
+
+<h2>Productos y Servicios</h2>
+<div *ngIf="products && products.length > 0" class="products-container">
+    <app-product-card *ngFor="let product of products" [product]="product"></app-product-card>
+</div>

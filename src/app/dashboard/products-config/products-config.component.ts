@@ -1,28 +1,29 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { Carousel } from 'src/app/interfaces/carousel';
+import { Product } from 'src/app/interfaces/product';
 import { Response } from 'src/app/interfaces/response';
 import { ApiService } from 'src/app/services/api.service';
-import { CarouselService } from 'src/app/services/carousel.service';
+import { LocalStorageService } from 'src/app/services/local-storage.service';
+import { ProductService } from 'src/app/services/product.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
 
 @Component({
-  selector: 'app-carousel',
-  templateUrl: './carousel.component.html',
-  styleUrls: ['./carousel.component.scss']
+  selector: 'app-products-config',
+  templateUrl: './products-config.component.html',
+  styleUrls: ['./products-config.component.scss']
 })
-export class CarouselComponent implements OnInit {
+export class ProductsConfigComponent {
 
   waiting: boolean = false
 
-  carouselImgs: Array<Carousel> = []
+  productImgs: Array<Product> = []
   selectedFile!: any
   edit: boolean = false
   createNew: boolean = false
   selectionDisable: boolean = false
   imgSelected: boolean = false
 
-  carouselToEdit: Carousel = {
+  productToEdit: Product = {
     _id: '',
     imgUrl: '',
     imgName: '',
@@ -33,36 +34,37 @@ export class CarouselComponent implements OnInit {
     __v: ''
   }
 
-  carouselForm = this.fb.group({
-    _id: [this.carouselToEdit._id],
-    imgUrl: [this.carouselToEdit.imgUrl],
-    imgName: [this.carouselToEdit.imgName],
-    title: [this.carouselToEdit.title, [Validators.required, Validators.minLength(2)]],
-    description: [this.carouselToEdit.description, [Validators.required, Validators.minLength(5), Validators.maxLength(255)]],
-    createdAt: [this.carouselToEdit.createdAt],
-    updatedAt: [this.carouselToEdit.updatedAt],
-    __v: [this.carouselToEdit.__v]
+  productForm = this.fb.group({
+    _id: [this.productToEdit._id],
+    imgUrl: [this.productToEdit.imgUrl],
+    imgName: [this.productToEdit.imgName],
+    title: [this.productToEdit.title, [Validators.required, Validators.minLength(2)]],
+    description: [this.productToEdit.description, [Validators.required, Validators.minLength(5), Validators.maxLength(255)]],
+    createdAt: [this.productToEdit.createdAt],
+    updatedAt: [this.productToEdit.updatedAt],
+    __v: [this.productToEdit.__v]
   })
 
   constructor(
-    private carouselSvc: CarouselService,
+    private prodSvc: ProductService,
     private apiCtrl: ApiService,
     private fb: FormBuilder,
-    private snackSvc: SnackBarService
+    private snackSvc: SnackBarService,
+    private storage: LocalStorageService
   ) { }
 
   ngOnInit() {
-    this.getCarusels()
+    this.getProducts()
   }
 
-  getCarusels() {
+  getProducts() {
     this.waiting = true
     let observer = {
       next: (res: Response) => {
         if (res.error) {
           this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
         } else {
-          this.carouselImgs = res.data
+          this.productImgs = res.data
         }
         this.waiting = false
       },
@@ -71,7 +73,7 @@ export class CarouselComponent implements OnInit {
         this.waiting = false
       }
     }
-    this.carouselSvc.getCarousels().subscribe(observer)
+    this.prodSvc.getProducts().subscribe(observer)
   }
 
   setValues(_id: string) {
@@ -81,8 +83,8 @@ export class CarouselComponent implements OnInit {
         if (res.error) {
           this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
         } else {
-          this.carouselToEdit = res.data
-          this.carouselForm.setValue(JSON.parse(JSON.stringify(this.carouselToEdit)))
+          this.productToEdit = res.data
+          this.productForm.setValue(JSON.parse(JSON.stringify(this.productToEdit)))
           this.edit = true
         }
         this.waiting = false
@@ -92,10 +94,10 @@ export class CarouselComponent implements OnInit {
         this.waiting = false
       }
     }
-    this.carouselSvc.getCarousel(_id).subscribe(observer)
-    /* for (let carouselImg of this.carouselImgs) {
-      if (carouselImg._id === _id) {
-        this.carouselToEdit = carouselImg
+    this.prodSvc.getProduct(_id).subscribe(observer)
+    /* for (let productImg of this.productImgs) {
+      if (productImg._id === _id) {
+        this.productToEdit = productImg
       }
     } */
   }
@@ -104,12 +106,12 @@ export class CarouselComponent implements OnInit {
     this.edit = false
     this.createNew = false
     this.imgSelected = false
-    this.carouselToEdit._id = ''
-    this.carouselToEdit.imgUrl = ''
-    this.carouselToEdit.imgName = ''
-    this.carouselToEdit.title = ''
-    this.carouselToEdit.description = ''
-    this.carouselForm.reset()
+    this.productToEdit._id = ''
+    this.productToEdit.imgUrl = ''
+    this.productToEdit.imgName = ''
+    this.productToEdit.title = ''
+    this.productToEdit.description = ''
+    this.productForm.reset()
   }
 
   selectImg(e: HTMLInputElement) {
@@ -127,13 +129,13 @@ export class CarouselComponent implements OnInit {
     let reader = new FileReader()
 
     reader.addEventListener('load', () => {
-      this.carouselToEdit.imgUrl = reader.result
+      this.productToEdit.imgUrl = reader.result
     })
 
     reader.readAsDataURL(file)
   }
 
-  saveCarousel() {
+  saveProduct() {
     this.waiting = true
     let body = new FormData()
     let observer = {
@@ -144,7 +146,7 @@ export class CarouselComponent implements OnInit {
         } else {
           this.snackSvc.showSnackBar(res.message, 'cerrar', 'success')
           this.restartValues()
-          this.getCarusels()
+          this.getProducts()
         }
         this.waiting = false
       },
@@ -154,29 +156,29 @@ export class CarouselComponent implements OnInit {
       }
     }
 
-    if (this.carouselToEdit._id && !this.imgSelected) {
-      this.carouselToEdit._id = this.carouselForm.controls._id.value!
-      this.carouselToEdit.imgUrl = this.carouselForm.controls.imgUrl.value!
-      this.carouselToEdit.imgName = this.carouselForm.controls.imgName.value!
-      this.carouselToEdit.title = this.carouselForm.controls.title.value!
-      this.carouselToEdit.description = this.carouselForm.controls.description.value!
-      this.carouselSvc.editCarousel(this.carouselToEdit._id, this.carouselToEdit).subscribe(observer)
+    if (this.productToEdit._id && !this.imgSelected) {
+      this.productToEdit._id = this.productForm.controls._id.value!
+      this.productToEdit.imgUrl = this.productForm.controls.imgUrl.value!
+      this.productToEdit.imgName = this.productForm.controls.imgName.value!
+      this.productToEdit.title = this.productForm.controls.title.value!
+      this.productToEdit.description = this.productForm.controls.description.value!
+      this.prodSvc.editProduct(this.productToEdit._id, this.productToEdit).subscribe(observer)
 
-    } else if (this.carouselToEdit._id && this.imgSelected) {
+    } else if (this.productToEdit._id && this.imgSelected) {
       body.append('file', this.selectedFile.fileRaw, this.selectedFile.name)
-      body.append('title', this.carouselForm.controls.title.value!)
-      body.append('description', this.carouselForm.controls.description.value!)
-      this.carouselSvc.editCarouselWithImg(this.carouselToEdit._id, body).subscribe(observer)
+      body.append('title', this.productForm.controls.title.value!)
+      body.append('description', this.productForm.controls.description.value!)
+      this.prodSvc.editProductWithImg(this.productToEdit._id, body).subscribe(observer)
 
     } else {
       body.append('file', this.selectedFile.fileRaw, this.selectedFile.name)
-      body.append('title', this.carouselForm.controls.title.value!)
-      body.append('description', this.carouselForm.controls.description.value!)
-      this.carouselSvc.saveCarousel(body).subscribe(observer)
+      body.append('title', this.productForm.controls.title.value!)
+      body.append('description', this.productForm.controls.description.value!)
+      this.prodSvc.saveProduct(body).subscribe(observer)
     }
   }
 
-  deleteCarousel(id: string) {
+  deleteProduct(id: string) {
     this.waiting = true
     let observer = {
       next: (res: Response) => {
@@ -184,7 +186,7 @@ export class CarouselComponent implements OnInit {
           this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
         } else {
           this.snackSvc.showSnackBar(res.message, 'cerrar', 'success')
-          this.getCarusels()
+          this.getProducts()
         }
         this.waiting = false
       },
@@ -193,8 +195,7 @@ export class CarouselComponent implements OnInit {
         this.waiting = false
       }
     }
-    this.carouselSvc.deleteCarousel(id).subscribe(observer)
+    this.prodSvc.deleteProduct(id).subscribe(observer)
   }
 
 }
-

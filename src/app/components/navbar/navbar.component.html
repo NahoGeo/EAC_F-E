@@ -53,11 +53,13 @@
     </mat-sidenav>
 </mat-sidenav-container>
 <mat-menu class="mini-menu" #menu="matMenu">
-    <button mat-menu-item routerLink="/dashboard"><mat-icon>dashboard</mat-icon>Dashboard</button>
-    <mat-divider></mat-divider>
-    <button mat-menu-item routerLink="/sign-in"><!-- <mat-icon svgIcon="sign-in"></mat-icon> --><mat-icon>redo</mat-icon>Abrir Sesión</button>
-    <mat-divider></mat-divider>
-    <button mat-menu-item routerLink="/select-account"><mat-icon>person_add</mat-icon>Crear Cuenta</button>
-    <mat-divider></mat-divider>
-    <button mat-menu-item routerLink="/home"><!-- <mat-icon svgIcon="sign-out"></mat-icon> --><mat-icon>undo</mat-icon>Cerrar Sesión</button>
+    <button *ngIf="user && user.role" mat-menu-item routerLink="/dashboard"><mat-icon>dashboard</mat-icon>Dashboard</button>
+    <mat-divider  *ngIf="user && user.role"></mat-divider>
+    <button *ngIf="!user" mat-menu-item routerLink="/sign-in"><mat-icon>redo</mat-icon>Abrir Sesión</button>
+    <mat-divider *ngIf="!user"></mat-divider>
+    <button *ngIf="!user" mat-menu-item routerLink="/select-account"><mat-icon>person_add</mat-icon>Crear Cuenta</button>
+    <mat-divider *ngIf="user"></mat-divider>
+    <button *ngIf="user" mat-menu-item routerLink="/home"><mat-icon>person</mat-icon>Cuenta</button>
+    <mat-divider *ngIf="user"></mat-divider>
+    <button *ngIf="user" mat-menu-item routerLink="/home" (click)="signOut()"><mat-icon>undo</mat-icon>Cerrar Sesión</button>
 </mat-menu>

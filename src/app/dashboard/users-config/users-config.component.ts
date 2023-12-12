@@ -4,6 +4,7 @@ import { Customer } from 'src/app/interfaces/customer';
 import { Response } from 'src/app/interfaces/response';
 import { User } from 'src/app/interfaces/user';
 import { ApiService } from 'src/app/services/api.service';
+import { LocalStorageService } from 'src/app/services/local-storage.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
 import { UsersService } from 'src/app/services/users.service';
 
@@ -23,6 +24,7 @@ export class UsersConfigComponent implements OnInit {
   waiting = false
   editUser = false
 
+  userStored!: User
   userToEdit: User = {
     name: '',
     lastname: '',
@@ -55,17 +57,19 @@ export class UsersConfigComponent implements OnInit {
   constructor(
     private usersSvc: UsersService,
     private apiSvc: ApiService,
-    private snack: SnackBarService
+    private snack: SnackBarService,
+    private storage: LocalStorageService
   ) { }
 
   ngOnInit(): void {
+    this.userStored = this.storage.getItem('user')
     this.fillUsers()
-    this.fillCustomers()
-    this.fillClients()
   }
 
   fillUsers(paginator?: any) {
-    paginator = paginator ? paginator : { limit: 1, skip: 0 }
+    paginator = paginator ? paginator : { limit: 10, skip: 0, filter: '' }
+    console.log(paginator)
+    console.log('on fill users')
     this.waiting = true
     let userObserver = {
       next: (res: Response) => {
@@ -83,10 +87,12 @@ export class UsersConfigComponent implements OnInit {
         this.waiting = false
       }
     }
-    this.usersSvc.getUsers('users', paginator.limit, paginator.skip).subscribe(userObserver)
+    this.usersSvc.getUsers('users', paginator.limit, paginator.skip, paginator.filter).subscribe(userObserver)
   }
   fillCustomers(paginator?: any) {
-    paginator = paginator ? paginator : { limit: 10, skip: 0 }
+    paginator = paginator ? paginator : { limit: 10, skip: 0, filter: '' }
+    console.log(paginator)
+    console.log('on fill customers')
     this.waiting = true
     let customerObserver = {
       next: (res: Response) => {
@@ -104,10 +110,12 @@ export class UsersConfigComponent implements OnInit {
         this.waiting = false
       }
     }
-    this.usersSvc.getUsers('customers', paginator.limit, paginator.skip).subscribe(customerObserver)
+    this.usersSvc.getUsers('customers', paginator.limit, paginator.skip, paginator.filter).subscribe(customerObserver)
   }
   fillClients(paginator?: any) {
-    paginator = paginator ? paginator : { limit: 10, skip: 0 }
+    paginator = paginator ? paginator : { limit: 10, skip: 0, filter: '' }
+    console.log(paginator)
+    console.log('on fill clients')
     this.waiting = true
     let clientObserver = {
       next: (res: Response) => {
@@ -125,7 +133,7 @@ export class UsersConfigComponent implements OnInit {
         this.waiting = false
       }
     }
-    this.usersSvc.getUsers('clients', paginator.limit, paginator.skip).subscribe(clientObserver)
+    this.usersSvc.getUsers('clients', paginator.limit, paginator.skip, paginator.filter).subscribe(clientObserver)
   }
 
   generateUsersTables() {
@@ -163,7 +171,7 @@ export class UsersConfigComponent implements OnInit {
     ];
     this.dataUsersSource = this.usersList;
     this.displayedUsersColumns = this.usersColums.map(c => c.columnDef);
-    this.waiting = false
+    this.fillCustomers()
   }
 
   generateCustomersTables() {
@@ -196,7 +204,7 @@ export class UsersConfigComponent implements OnInit {
     ];
     this.dataCustomersSource = this.customersList;
     this.displayedCustomersColumns = this.customersColums.map(c => c.columnDef);
-    this.waiting = false
+    this.fillClients()
   }
 
   generateClientsTables() {

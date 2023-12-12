@@ -46,6 +46,7 @@ export class SignInComponent {
         }else{
           this.storageSvc.save('user', res.data)
           this.snackBarSvc.showSnackBar(res.message, 'cerrar', 'success')
+          this.router.navigate(['home'])
         }
         this.waitting = false
       },
@@ -54,7 +55,8 @@ export class SignInComponent {
         this.waitting = false
       }
     }
-    switch (userType) {
+    this.signSvc.signIn(this.user, userType).subscribe(observer)
+    /* switch (userType) {
       case 'customer':
         this.signSvc.signIn(this.user, 'customer').subscribe(observer)
         break;
@@ -66,7 +68,7 @@ export class SignInComponent {
       default:
         this.signSvc.signIn(this.user, 'user').subscribe(observer)
         break;
-    }
+    } */
   }
 
   /* openDialog(e: User, template: TemplateRef<any>) {

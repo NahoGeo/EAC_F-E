@@ -11,10 +11,11 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
 })
 export class TableComponent implements OnInit, AfterViewInit {
 
+  waiting: boolean = false
+
   @Input() displayedColumns: Array<string> = []
   @Input() columns: Array<any> = []
   @Input() dataSource: any = []
-
 
   @Output() clickAction = new EventEmitter<any>()
   @Output() pageMovement = new EventEmitter<any>()
@@ -25,9 +26,11 @@ export class TableComponent implements OnInit, AfterViewInit {
   pageIndex = 0;
   pageSizeOptions = [10, 25, 50];
   showPageSizeOptions = true;
+  limit = 10
+  skip = 0
+  filter = ''
 
   handlePageEvent(e: PageEvent) {
-    console.log(e)
     //this.length = e.length;
     this.pageSize = e.pageSize;
     this.pageIndex = e.pageIndex;
@@ -41,11 +44,9 @@ export class TableComponent implements OnInit, AfterViewInit {
   }
 
   callNext() {
-    let limit
-    let skip
-    limit = this.pageSize
-    skip = this.pageSize * this.pageIndex
-    this.pageMovement.emit({limit, skip})
+    this.limit = this.pageSize
+    this.skip = this.pageSize * this.pageIndex
+    this.pageMovement.emit({ limit: this.limit, skip: this.skip, filter: this.filter })
     this.cdr.detectChanges()
   }
   //final de las variables y funciones del paginador
@@ -75,15 +76,15 @@ export class TableComponent implements OnInit, AfterViewInit {
     }
   }
 
-  applyFilter(e: Event) {
-    const filterValue = (e.target as HTMLInputElement).value;
+  applyFilter() {//e: HTMLInputElement
+    /* const filterValue = e.value
     this.dataSource.filter = filterValue.trim().toLowerCase();
+    this.filter = filterValue.trim().toLowerCase(); */
+    console.log(this.filter)
+    this.pageMovement.emit({ limit: this.limit, skip: this.skip, filter: this.filter })
   }
 
   rowClicked(id: string) {
     this.clickAction.emit(id)
   }
-
-  
-
 }

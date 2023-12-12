@@ -1,6 +1,91 @@
-h3{
+h3 {
     text-align: center;
 }
-button{
+
+.carousels-container {
+    display: grid;
+    margin: 1%;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+mat-card {
+    max-width: fit-content;
+
+    mat-card-actions {
+        display: grid;
+    }
+}
+
+.header-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.max-content,
+.internal-content {
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#internal-content {
+    gap: 10px;
+}
+
+.card-img {
+    width: 100%;
+    aspect-ratio: 21/9;
+    object-fit: cover;
+}
+
+.create-edit-img {
+    min-width: 150px;
+    max-width: 300px;
+}
+
+.example-form {
+    margin-top: 5vh;
+    min-width: 150px;
+    max-width: 300px;
+    width: 100%;
+}
+
+.example-full-width {
+    width: 100%;
+}
+
+.add-btn {
+    background-color: lighten(#f06625, 10%) !important;
+}
+
+.add-btn:hover {
+    background-color: #f06625 !important;
+    /* Cambia el color al pasar el ratón */
+}
+
+button {
+    margin: 0px 0px 5px 0px;
     z-index: 0;
+}
+
+.success {
+    background-color: #f06625 !important;
+    color: whitesmoke !important;
+}
+
+.cancel {
+    background-color: lighten(#e3242a, 10%) !important;
+    color: whitesmoke !important;
+}
+
+.disabled {
+    background-color: lighten(#f06625, 10%) !important;
+}
+
+mat-card-actions {
+    margin-top: 10px;
 }
