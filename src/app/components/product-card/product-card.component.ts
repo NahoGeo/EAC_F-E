@@ -7,7 +7,7 @@ import { Product } from 'src/app/interfaces/product';
   styleUrls: ['./product-card.component.scss']
 })
 export class ProductCardComponent {
-  @Input() product!: Product
+  @Input() products!: Array<Product>
 
   @Output() getQuotation = new EventEmitter<any>()
   @Output() moreDetails = new EventEmitter<any>()

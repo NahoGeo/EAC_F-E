@@ -1,8 +1,12 @@
 import { Component, OnDestroy, OnInit, ViewChild, ElementRef, Renderer2 } from '@angular/core';
 import { Carousel } from 'src/app/interfaces/carousel';
+import { Product } from 'src/app/interfaces/product';
 import { Response } from 'src/app/interfaces/response';
+import { WebConfig } from 'src/app/interfaces/web-config';
 import { CarouselService } from 'src/app/services/carousel.service';
+import { ProductService } from 'src/app/services/product.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
+import { WebConfigService } from 'src/app/services/web-config.service';
 
 @Component({
   selector: 'app-home',
@@ -19,27 +23,74 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   textColor = ''
 
+  showTopProd: WebConfig = {
+    showTopProducts: false
+  }
+
+  topProducts: Array<Product> = []
+
+
   constructor(
     private carouselsSvc: CarouselService,
+    private productsSvc: ProductService,
+    private configSvc: WebConfigService,
     private snackSvc: SnackBarService,
     private renderer: Renderer2
   ) { }
 
   ngOnInit(): void {
+    this.getCarouselImgs()
+    this.showTopProducts()
+  }
+
+  getCarouselImgs() {
     let observer = {
       next: (res: Response) => {
         if (res.error) {
           this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
         } else {
           this.carouselImgs = res.data
+          this.showSlide(this.slideIndex);
+          this.startImageSlider()
         }
       }, error: (err: any) => {
         console.error(err)
       }
     }
     this.carouselsSvc.getCarousels().subscribe(observer)
-    this.showSlide(this.slideIndex);
-    this.startImageSlider()
+  }
+
+  showTopProducts() {
+    let configObserver = {
+      next: (res: Response) => {
+        if (res.error) {
+          this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
+        } else {
+          this.showTopProd = res.data
+          if (this.showTopProd) {
+            this.getTopProducts()
+          }
+        }
+      }, error: (err: any) => {
+        console.error(err)
+      }
+    }
+    this.configSvc.getTopProductsConfig().subscribe(configObserver)
+  }
+
+  getTopProducts() {
+    let observer = {
+      next: (res: Response) => {
+        if (res.error) {
+          this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
+        } else {
+          this.topProducts = res.data
+        }
+      }, error: (err: any) => {
+        console.error(err)
+      }
+    }
+    this.productsSvc.getProducts().subscribe(observer)
   }
 
   ngOnDestroy(): void {

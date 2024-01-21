@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-declare type Key = 'user'
+declare type Key = 'user'|'topProdStatus'
 
 @Injectable({
   providedIn: 'root'

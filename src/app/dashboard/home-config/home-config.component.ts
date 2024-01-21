@@ -2,16 +2,19 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Carousel } from 'src/app/interfaces/carousel';
 import { Response } from 'src/app/interfaces/response';
+import { WebConfig } from 'src/app/interfaces/web-config';
 import { ApiService } from 'src/app/services/api.service';
 import { CarouselService } from 'src/app/services/carousel.service';
+import { ProductService } from 'src/app/services/product.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
+import { WebConfigService } from 'src/app/services/web-config.service';
 
 @Component({
   selector: 'app-home-config',
   templateUrl: './home-config.component.html',
   styleUrls: ['./home-config.component.scss']
 })
-export class HomeConfigComponent {
+export class HomeConfigComponent implements OnInit  {
 
   waiting: boolean = false
 
@@ -21,6 +24,10 @@ export class HomeConfigComponent {
   createNew: boolean = false
   selectionDisable: boolean = false
   imgSelected: boolean = false
+
+  topProductsAvailable: WebConfig = {
+    showTopProducts: false
+  }
 
   carouselToEdit: Carousel = {
     _id: '',
@@ -46,13 +53,14 @@ export class HomeConfigComponent {
 
   constructor(
     private carouselSvc: CarouselService,
-    private apiCtrl: ApiService,
+    private configSvc: WebConfigService,
     private fb: FormBuilder,
     private snackSvc: SnackBarService
   ) { }
 
   ngOnInit() {
     this.getCarousels()
+    this.getTopProductsStatus()
   }
 
   getCarousels() {
@@ -72,6 +80,26 @@ export class HomeConfigComponent {
       }
     }
     this.carouselSvc.getCarousels().subscribe(observer)
+  }
+
+  getTopProductsStatus() {
+    let observer = {
+      next: (res: Response) => {
+        if (res.error) {
+          this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
+          console.log(res.data)
+        } else {
+          let configs = res.data
+          this.topProductsAvailable = configs
+        }
+        this.waiting = false
+      },
+      error: (err: any) => {
+        console.error(err)
+        this.waiting = false
+      }
+    }
+    this.configSvc.getTopProductsConfig().subscribe(observer)
   }
 
   setValues(_id: string) {
@@ -194,6 +222,25 @@ export class HomeConfigComponent {
       }
     }
     this.carouselSvc.deleteCarousel(id).subscribe(observer)
+  }
+
+  topProductsAction() {
+    this.waiting = true
+    let observer = {
+      next: (res: Response) => {
+        if (res.error) {
+          this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
+        } else {
+          this.topProductsAvailable = res.data
+        }
+        this.waiting = false
+      },
+      error: (err: any) => {
+        console.error(err)
+        this.waiting = false
+      }
+    }
+    this.configSvc.setTopProductsConfig(this.topProductsAvailable._id!, this.topProductsAvailable.showTopProducts).subscribe(observer)
   }
 
 }

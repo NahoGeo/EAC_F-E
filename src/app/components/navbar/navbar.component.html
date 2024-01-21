@@ -59,7 +59,7 @@
     <mat-divider *ngIf="!user"></mat-divider>
     <button *ngIf="!user" mat-menu-item routerLink="/select-account"><mat-icon>person_add</mat-icon>Crear Cuenta</button>
     <mat-divider *ngIf="user"></mat-divider>
-    <button *ngIf="user" mat-menu-item routerLink="/home"><mat-icon>person</mat-icon>Cuenta</button>
+    <button *ngIf="user" mat-menu-item routerLink="/account"><mat-icon>person</mat-icon>Cuenta</button>
     <mat-divider *ngIf="user"></mat-divider>
     <button *ngIf="user" mat-menu-item routerLink="/home" (click)="signOut()"><mat-icon>undo</mat-icon>Cerrar Sesión</button>
 </mat-menu>

@@ -12,6 +12,7 @@ import { SelectAccountComponent } from './pages/select-account/select-account.co
 import { HomeConfigComponent } from './dashboard/home-config/home-config.component';
 import { UsersConfigComponent } from './dashboard/users-config/users-config.component';
 import { ProductsConfigComponent } from './dashboard/products-config/products-config.component';
+import { AccountComponent } from './pages/account/account.component';
 
 const routes: Routes = [
   //Pages Routes
@@ -30,6 +31,10 @@ const routes: Routes = [
   {
     path: 'about',
     component: AboutComponent
+  },
+  {
+    path: 'account',
+    component: AccountComponent
   },
   {
     path: 'contact',

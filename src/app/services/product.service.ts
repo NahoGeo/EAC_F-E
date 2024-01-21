@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Product } from '../interfaces/product';
+import { LocalStorageService } from './local-storage.service';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,9 @@ export class ProductService {
   private apiLink2 = 'http://192.168.1.5:3000/api/products'
   private apiLink3 = 'https://leech-massive-correctly.ngrok-free.app/api/products'
 
-  constructor(private httpClient: HttpClient) { }
+  constructor(
+    private httpClient: HttpClient
+    ) { }
 
   getProducts(): Observable<any> {
     return this.httpClient.get<any>(`${this.apiLink2}`)

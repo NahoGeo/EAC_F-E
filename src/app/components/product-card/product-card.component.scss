@@ -1,33 +1,36 @@
+.products-container {
+    display: grid;
+    margin: 1%;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
 mat-card {
     max-width: fit-content;
 
+    .card-img {
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+    }
+
+    .success {
+        background-color: #0f74bd; //darken($color: #0f74bd, $amount: 10%)
+        color: whitesmoke !important;
+    }
+
+    .check {
+        background-color: #8dc63e;
+        color: whitesmoke !important;
+    }
+
+    button {
+        margin: 0px 0px 5px 0px;
+        z-index: 0;
+    }
+
     mat-card-actions {
         display: grid;
+        margin-bottom: 0px;
     }
-}
-
-.card-img {
-    width: 100%;
-    aspect-ratio: 16/9;
-    object-fit: cover;
-}
-
-button {
-    margin: 0px 0px 5px 0px;
-    z-index: 0;
-}
-
-.success {
-    background-color: #0f74bd; //darken($color: #0f74bd, $amount: 10%)
-    color: whitesmoke !important;
-}
-
-.check {
-    background-color: #8dc63e;
-    color: whitesmoke !important;
-}
-
-
-mat-card-actions {
-    margin-top: 10px;
 }

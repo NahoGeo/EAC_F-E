@@ -8,7 +8,7 @@
         [ngStyle]="{'display':slideIndex === i ? 'block' : 'none'}">
         <!-- <div class="numbertext">1 / 3</div> -->
         <img [src]="carousel.imgUrl" style="width:100%">
-        <div #textElement class="text">
+        <div #textElement class="carousel-text">
             <h2 [ngStyle]="{'color': textColor}">{{carousel.title}}</h2>
             <h4>{{carousel.description}}</h4>
         </div>
@@ -18,10 +18,15 @@
     <a class="prev" (click)="plusSlides(-1)">&#10094;</a>
     <a class="next" (click)="plusSlides(1)">&#10095;</a>
 </div>
-<br>
 
 <!-- The dots/circles -->
-<div style="text-align:center">
+<div id="dots-ctrl" style="text-align:center">
     <span *ngFor="let dot of carouselImgs; let i = index" class="dot" [ngClass]="{'active': i === slideIndex}"
         (click)="currentSlide(i)"></span>
+</div>
+
+<br>
+<div *ngIf="showTopProd.showTopProducts">
+    <h3>Los mejores productos</h3>
+    <app-product-card [products]="topProducts"></app-product-card>
 </div>

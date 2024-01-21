@@ -21,6 +21,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
+import { AccountComponent } from './account/account.component';
 
 
 
@@ -34,7 +35,8 @@ import { MatIconModule } from '@angular/material/icon';
     GaleryComponent,
     AboutComponent,
     ContactComponent,
-    SelectAccountComponent
+    SelectAccountComponent,
+    AccountComponent
   ],
   imports: [
     CommonModule,
