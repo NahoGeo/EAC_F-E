@@ -27,7 +27,6 @@ export class WebConfigService {
 
   setTopProductsConfig(configsId: string, topProdStatus: boolean): Observable<any> {
     let user: User = this.storageSvc.getItem('user')
-    console.log(user._id, configsId, topProdStatus)
     let body = {
       userId: user._id,
       configsId,
