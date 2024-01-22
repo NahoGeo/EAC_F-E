@@ -33,10 +33,6 @@ const routes: Routes = [
     component: AboutComponent
   },
   {
-    path: 'account',
-    component: AccountComponent
-  },
-  {
     path: 'contact',
     component: ContactComponent
   },
@@ -51,6 +47,10 @@ const routes: Routes = [
   {
     path:'sign-up/:account-type',
     component: SignUpComponent
+  },
+  {
+    path: 'account',
+    component: AccountComponent
   },
   //Dashboard Routes
   {

@@ -1,0 +1,9 @@
+footer{
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+#footer-toolbar{
+    color: white;
+    background-color: darken($color: #0f74bd, $amount: 10%);
+}

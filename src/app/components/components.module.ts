@@ -30,7 +30,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTableModule } from '@angular/material/table';
 import { MatSortModule } from '@angular/material/sort';
 import { MatPaginatorModule } from '@angular/material/paginator';
-import { MatCardModule } from '@angular/material/card'
+import { MatCardModule } from '@angular/material/card';
+import { FooterComponent } from './footer/footer.component'
 
 
 
@@ -43,7 +44,8 @@ import { MatCardModule } from '@angular/material/card'
     DialogComponent,
     SpinerComponent,
     TableComponent,
-    ProductCardComponent
+    ProductCardComponent,
+    FooterComponent
   ],
   exports: [
     SignFormComponent,
@@ -51,7 +53,8 @@ import { MatCardModule } from '@angular/material/card'
     DashboardNavbarComponent,
     SpinerComponent,
     TableComponent,
-    ProductCardComponent
+    ProductCardComponent,
+    FooterComponent
   ],
   imports: [
     AppRoutingModule,
