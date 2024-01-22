@@ -20,9 +20,13 @@ export class WebConfigService {
 
   getTopProductsConfig(): Observable<any> {
     let user: User = this.storageSvc.getItem('user')
-    let params = new HttpParams()
+    if(user){
+      let params = new HttpParams()
       .set('userId', user._id!)
-    return this.httpClient.get<any>(`${this.apiLink2}/top-prod-status`, { params })
+      return this.httpClient.get<any>(`${this.apiLink2}/top-prod-status`, { params })
+    }else{
+      return this.httpClient.get<any>(`${this.apiLink2}/top-prod-status`)
+    }
   }
 
   setTopProductsConfig(configsId: string, topProdStatus: boolean): Observable<any> {

@@ -1,4 +1,10 @@
 /* Slideshow container */
+.container{
+    position: relative;
+    min-height: 90vh;
+    padding-bottom: 10vh;
+}
+
 .slideshow-container {
     width: 100%;
     position: relative;
