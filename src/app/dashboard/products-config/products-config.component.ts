@@ -70,6 +70,7 @@ export class ProductsConfigComponent {
       },
       error: (err: any) => {
         console.error(err)
+        this.snackSvc.showSnackBar(err.error.message, 'cerrar', 'error')
         this.waiting = false
       }
     }
@@ -91,6 +92,7 @@ export class ProductsConfigComponent {
       },
       error: (err: any) => {
         console.error(err)
+        this.snackSvc.showSnackBar(err.error.message, 'cerrar', 'error')
         this.waiting = false
       }
     }
@@ -152,6 +154,7 @@ export class ProductsConfigComponent {
       },
       error: (err: any) => {
         console.error('respuesta negativa al salvar imagen: ', err)
+        this.snackSvc.showSnackBar(err.error.message, 'cerrar', 'error')
         this.waiting = false
       }
     }
@@ -192,6 +195,7 @@ export class ProductsConfigComponent {
       },
       error: (err: any) => {
         console.error('respuesta negativa al salvar imagen: ', err)
+        this.snackSvc.showSnackBar(err.error.message, 'cerrar', 'error')
         this.waiting = false
       }
     }

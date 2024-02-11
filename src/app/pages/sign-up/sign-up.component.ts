@@ -38,7 +38,7 @@ export class SignUpComponent implements OnInit {
   constructor(
     private dialogSvc: DialogService,
     private signUpSvc: SingUpService,
-    private snackBar: SnackBarService,
+    private snackBarSvc: SnackBarService,
     private route: ActivatedRoute,
     private router: Router,
     private apiSvc: ApiService,
@@ -52,6 +52,7 @@ export class SignUpComponent implements OnInit {
       },
       error: (err: any) => {
         console.error('error recibido del servidor', err)
+        this.snackBarSvc.showSnackBar(err.error.message, 'cerrar', 'error')
       }
     }
     this.route.paramMap.subscribe(paramsObserver);
@@ -61,7 +62,7 @@ export class SignUpComponent implements OnInit {
       let observer = {
         next: (res: any) => {
           if (res.error) {
-            this.snackBar.showSnackBar(res.message, 'Cerrar', 'error')
+            this.snackBarSvc.showSnackBar(res.message, 'Cerrar', 'error')
           } else {
             this.roles = res.data
             if (userStored && userStored.role.role === 'superuser') {
@@ -74,7 +75,7 @@ export class SignUpComponent implements OnInit {
         },
         error: (err: any) => {
           console.error('error recibido del servidor', err)
-          this.snackBar.showSnackBar('Error en el servidor', 'Cerrar', 'error')
+          this.snackBarSvc.showSnackBar('Error en el servidor', 'Cerrar', 'error')
         }
       }
       this.apiSvc.getRoles().subscribe(observer)
@@ -92,15 +93,15 @@ export class SignUpComponent implements OnInit {
         template: errorPass
       }
       this.matDialogRef = this.dialogSvc.dialog(data) */
-      this.snackBar.showSnackBar('Contraseñas no coinciden', 'Cerrar', 'error')
+      this.snackBarSvc.showSnackBar('Contraseñas no coinciden', 'Cerrar', 'error')
     } else {
       this.waitting = true
       let observer = {
         next: (res: any) => {
           if (res.error) {
-            this.snackBar.showSnackBar(res.message, 'Cerrar', 'error')
+            this.snackBarSvc.showSnackBar(res.message, 'Cerrar', 'error')
           } else {
-            this.snackBar.showSnackBar(res.message, 'Cerrar', 'success')
+            this.snackBarSvc.showSnackBar(res.message, 'Cerrar', 'success')
             if (this.accountType === 'user') {
               this.router.navigate(['users-config'])
             } else {
@@ -115,7 +116,7 @@ export class SignUpComponent implements OnInit {
         },
         error: (err: any) => {
           console.error('error recibido del servidor', err)
-          this.snackBar.showSnackBar('Error en el servidor', 'Cerrar', 'error')
+          this.snackBarSvc.showSnackBar('Error en el servidor', 'Cerrar', 'error')
           this.waitting = false
         }
       }

@@ -52,6 +52,7 @@ export class SignInComponent {
       },
       error: (err: any) => {
         console.error('error en respuesta del server: ', err)
+        this.snackBarSvc.showSnackBar(err.error.message, 'cerrar', 'error')
         this.waitting = false
       }
     }

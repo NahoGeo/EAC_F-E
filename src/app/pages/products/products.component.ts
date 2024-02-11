@@ -15,7 +15,7 @@ export class ProductsComponent implements OnInit {
 
   constructor(
     private prodSvc: ProductService,
-    private snack: SnackBarService
+    private snackBarSvc: SnackBarService
   ) {}
 
   ngOnInit(): void {
@@ -26,13 +26,14 @@ export class ProductsComponent implements OnInit {
     let prodObserver = {
       next: (res: Response) => {
         if (res.error) {
-          this.snack.showSnackBar(res.message, 'cerrar', 'error')
+          this.snackBarSvc.showSnackBar(res.message, 'cerrar', 'error')
         }else{
           this.products = res.data
         }
       },
       error: (err: any) => {
         console.error(err)
+        this.snackBarSvc.showSnackBar(err.error.message, 'cerrar', 'error')
       }
     }
     this.prodSvc.getProducts().subscribe(prodObserver)

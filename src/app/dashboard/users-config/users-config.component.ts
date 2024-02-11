@@ -84,6 +84,7 @@ export class UsersConfigComponent implements OnInit {
       },
       error: (err: any) => {
         console.error(err)
+        this.snack.showSnackBar(err.error.message, 'cerrar', 'error')
         this.waiting = false
       }
     }
@@ -107,6 +108,7 @@ export class UsersConfigComponent implements OnInit {
       },
       error: (err: any) => {
         console.error(err)
+        this.snack.showSnackBar(err.error.message, 'cerrar', 'error')
         this.waiting = false
       }
     }
@@ -130,6 +132,7 @@ export class UsersConfigComponent implements OnInit {
       },
       error: (err: any) => {
         console.error(err)
+        this.snack.showSnackBar(err.error.message, 'cerrar', 'error')
         this.waiting = false
       }
     }
@@ -280,7 +283,7 @@ export class UsersConfigComponent implements OnInit {
       error: (err: any) => {
         console.error('error recibido del servidor', err)
         this.waiting = false
-        this.snack.showSnackBar('Error en el servidor', 'Cerrar', 'error')
+        this.snack.showSnackBar(err.error.message, 'cerrar', 'error')
       }
     }
     this.apiSvc.getRoles().subscribe(observer)

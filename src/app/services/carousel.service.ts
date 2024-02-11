@@ -17,7 +17,7 @@ export class CarouselService {
   constructor(private httpClient: HttpClient) { }
 
   getCarousels(): Observable<any> {
-    return this.httpClient.get<any>(this.apiPython2)
+    return this.httpClient.get<any>(this.apiLink2)
   }
 
   getCarousel(id: string): Observable<any> {
@@ -28,21 +28,21 @@ export class CarouselService {
    * it save the carousel on the database
    */
   saveCarousel(body: FormData): Observable<any> {
-    return this.httpClient.post<any>(`${this.apiPython2}`, body)
+    return this.httpClient.post<any>(`${this.apiLink2}`, body)
   }
 
   /**
    * Edit an existing carousel
    */
   editCarousel(id: string, body: Carousel): Observable<any> {
-    return this.httpClient.put<any>(`${this.apiPython2}/${id}`, body)
+    return this.httpClient.put<any>(`${this.apiLink2}/${id}`, body)
   }
 
   editCarouselWithImg(id: string, body: FormData): Observable<any> {
-    return this.httpClient.put<any>(`${this.apiPython2}/img/${id}`, body)
+    return this.httpClient.put<any>(`${this.apiLink2}/img/${id}`, body)
   }
 
   deleteCarousel(id: string): Observable<any> {
-    return this.httpClient.delete<any>(`${this.apiPython2}/${id}`)
+    return this.httpClient.delete<any>(`${this.apiLink2}/${id}`)
   }
 }

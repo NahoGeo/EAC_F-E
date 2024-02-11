@@ -75,6 +75,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         }
       }, error: (err: any) => {
         console.error(err)
+        this.snackSvc.showSnackBar(err.error.message, 'cerrar', 'error')
       }
     }
     this.carouselsSvc.getCarousels().subscribe(observer)
