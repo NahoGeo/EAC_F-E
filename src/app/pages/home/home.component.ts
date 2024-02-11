@@ -1,9 +1,11 @@
 import { Component, OnDestroy, OnInit, ViewChild, ElementRef, Renderer2 } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Carousel } from 'src/app/interfaces/carousel';
 import { Product } from 'src/app/interfaces/product';
 import { Response } from 'src/app/interfaces/response';
 import { WebConfig } from 'src/app/interfaces/web-config';
 import { CarouselService } from 'src/app/services/carousel.service';
+import { LocalStorageService } from 'src/app/services/local-storage.service';
 import { ProductService } from 'src/app/services/product.service';
 import { SnackBarService } from 'src/app/services/snack-bar.service';
 import { WebConfigService } from 'src/app/services/web-config.service';
@@ -31,16 +33,34 @@ export class HomeComponent implements OnInit, OnDestroy {
 
 
   constructor(
+    private translate: TranslateService,
+    private storageSvc: LocalStorageService,
     private carouselsSvc: CarouselService,
     private productsSvc: ProductService,
     private configSvc: WebConfigService,
     private snackSvc: SnackBarService,
     private renderer: Renderer2
-  ) { }
+  ) {
+    this.setLenguage()
+  }
 
   ngOnInit(): void {
     this.getCarouselImgs()
     this.showTopProducts()
+  }
+
+  setLenguage(lang?: string) {
+    this.translate.setDefaultLang('en')
+    if (!lang) {
+      let selectedLeng: string = this.storageSvc.getItem('lang')
+      if(!selectedLeng){
+        this.translate.use(this.translate.getBrowserLang()!)
+      }else{
+        this.translate.use(selectedLeng)
+      }
+    } else {
+      this.translate.use(lang)
+    }
   }
 
   getCarouselImgs() {

@@ -1,0 +1,42 @@
+{
+    "home": {
+        "topProdTitle": "Top products"
+    },
+    "navbar": {
+        "home": "Home",
+        "prodsAndSvcs": "Products & Services",
+        "galery": "Galery",
+        "about": "About Us",
+        "contact": "Contact",
+        "account": "Account",
+        "lang": "Language",
+        "mat-menu": {
+            "dashboard": "Dashboard",
+            "sign-in": "Sign In",
+            "create-account": "Create Account",
+            "account": "Account",
+            "sign-out": "Sign out"
+        },
+        "lang-menu": {
+            "en": "English(EN)",
+            "es": "Spanish(ES)",
+            "ja": "Japanese(JA)",
+            "it": "Italian(IT)",
+            "fr": "French(FR)",
+            "pt": "Portuguese(PT)",
+            "de": "German(DE)"
+        }
+    },
+    "dashboard-navbar": {
+        "main": "Dashboard",
+        "configs": "Configurations",
+        "home": "Home",
+        "prodsAndSvcs": "Products & Services",
+        "galery": "Galery",
+        "about": "About Us",
+        "contact": "Contact",
+        "actions": "Actions",
+        "accounts": "Accounts",
+        "exit": "Exit"
+    }
+}

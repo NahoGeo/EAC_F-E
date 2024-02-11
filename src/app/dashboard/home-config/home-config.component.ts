@@ -14,7 +14,7 @@ import { WebConfigService } from 'src/app/services/web-config.service';
   templateUrl: './home-config.component.html',
   styleUrls: ['./home-config.component.scss']
 })
-export class HomeConfigComponent implements OnInit  {
+export class HomeConfigComponent implements OnInit {
 
   waiting: boolean = false
 

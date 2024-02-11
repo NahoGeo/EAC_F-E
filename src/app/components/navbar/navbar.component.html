@@ -6,13 +6,18 @@
     <img src="../assets/eac_white_logo.png" alt="Logo" routerLink="/home">
     <!-- <span> {{company.name}} </span> -->
     <!-- menu option -->
-    <button mat-button routerLink="/home" class="top-menu-option" routerLinkActive="active-link">Inicio</button>
-    <button mat-button routerLink="/products" class="top-menu-option">Productos y Servicios</button>
-    <button mat-button routerLink="/galery" class="top-menu-option">Galería</button>
-    <button mat-button routerLink="/about" class="top-menu-option">Acerca de</button>
-    <button mat-button routerLink="/contact" class="top-menu-option">Contacto</button>
+    <button mat-button routerLink="/home" class="top-menu-option" routerLinkActive="active-link">{{ 'navbar.home' |
+        translate }}</button>
+    <button mat-button routerLink="/products" class="top-menu-option">{{ 'navbar.prodsAndSvcs' | translate }}</button>
+    <button mat-button routerLink="/galery" class="top-menu-option">{{ 'navbar.galery' | translate }}</button>
+    <button mat-button routerLink="/about" class="top-menu-option">{{ 'navbar.about' | translate }}</button>
+    <button mat-button routerLink="/contact" class="top-menu-option">{{ 'navbar.contact' | translate }}</button>
     <span class="spacer"></span>
-    <button mat-icon-button [matMenuTriggerFor]="menu" class="top-menu-option">
+    <button mat-icon-button [matMenuTriggerFor]="lang" [matTooltip]="'navbar.lang' | translate" class="top-menu-option">
+        <mat-icon>language</mat-icon>
+    </button>
+    <button mat-icon-button [matMenuTriggerFor]="account" [matTooltip]="'navbar.account' | translate"
+        class="top-menu-option">
         <mat-icon>person</mat-icon>
     </button>
 </mat-toolbar>
@@ -22,27 +27,31 @@
         <mat-nav-list>
             <mat-list-item>
                 <button mat-button routerLink="/home" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>home</mat-icon>Inicio</button>
+                    class="side-menu-option"><mat-icon>home</mat-icon>{{ 'navbar.home' | translate }}</button>
             </mat-list-item>
             <mat-list-item>
                 <button mat-button routerLink="/products" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>store</mat-icon>Productos y Servicios</button>
+                    class="side-menu-option"><mat-icon>store</mat-icon>{{ 'navbar.prodsAndSvcs' | translate }}</button>
             </mat-list-item>
             <mat-list-item>
                 <button mat-button routerLink="/galery" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>perm_media</mat-icon>Galería</button>
+                    class="side-menu-option"><mat-icon>perm_media</mat-icon>{{ 'navbar.galery' | translate }}</button>
             </mat-list-item>
             <mat-list-item>
                 <button mat-button routerLink="/about" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>business</mat-icon>Acerca de</button>
+                    class="side-menu-option"><mat-icon>business</mat-icon>{{ 'navbar.about' | translate }}</button>
             </mat-list-item>
             <mat-list-item>
                 <button mat-button routerLink="/contact" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>contacts</mat-icon>Contacto</button>
+                    class="side-menu-option"><mat-icon>contacts</mat-icon>{{ 'navbar.contact' | translate }}</button>
             </mat-list-item>
             <mat-list-item>
-                <button mat-button [matMenuTriggerFor]="menu" class="side-menu-option">
-                    <mat-icon>person</mat-icon>Cuenta</button>
+                <button mat-button [matMenuTriggerFor]="lang" class="side-menu-option">
+                    <mat-icon>language</mat-icon>{{ 'navbar.lang' | translate }}</button>
+            </mat-list-item>
+            <mat-list-item>
+                <button mat-button [matMenuTriggerFor]="account" class="side-menu-option">
+                    <mat-icon>person</mat-icon>{{ 'navbar.account' | translate }}</button>
             </mat-list-item>
             <!-- <mat-list-item>
                 <button mat-icon-button [matMenuTriggerFor]="menu" class="social-media-button side-menu-option">
@@ -52,14 +61,26 @@
         </mat-nav-list>
     </mat-sidenav>
 </mat-sidenav-container>
-<mat-menu class="mini-menu" #menu="matMenu">
-    <button *ngIf="user && user.role" mat-menu-item routerLink="/dashboard"><mat-icon>dashboard</mat-icon>Dashboard</button>
-    <mat-divider  *ngIf="user && user.role"></mat-divider>
-    <button *ngIf="!user" mat-menu-item routerLink="/sign-in"><mat-icon>redo</mat-icon>Abrir Sesión</button>
+
+<mat-menu class="mini-menu" #account="matMenu">
+    <button *ngIf="user && user.role" mat-menu-item routerLink="/dashboard"><mat-icon>dashboard</mat-icon>{{
+        'navbar.mat-menu.dashboard' | translate }}</button>
+    <mat-divider *ngIf="user && user.role"></mat-divider>
+    <button *ngIf="!user" mat-menu-item routerLink="/sign-in"><mat-icon>redo</mat-icon>{{ 'navbar.mat-menu.sign-in' |
+        translate }}</button>
     <mat-divider *ngIf="!user"></mat-divider>
-    <button *ngIf="!user" mat-menu-item routerLink="/select-account"><mat-icon>person_add</mat-icon>Crear Cuenta</button>
+    <button *ngIf="!user" mat-menu-item routerLink="/select-account"><mat-icon>person_add</mat-icon>{{
+        'navbar.mat-menu.create-account' | translate }}</button>
     <mat-divider *ngIf="user"></mat-divider>
-    <button *ngIf="user" mat-menu-item routerLink="/account"><mat-icon>person</mat-icon>Cuenta</button>
+    <button *ngIf="user" mat-menu-item routerLink="/account"><mat-icon>person</mat-icon>{{ 'navbar.mat-menu.account' |
+        translate }}</button>
     <mat-divider *ngIf="user"></mat-divider>
-    <button *ngIf="user" mat-menu-item routerLink="/home" (click)="signOut()"><mat-icon>undo</mat-icon>Cerrar Sesión</button>
+    <button *ngIf="user" mat-menu-item routerLink="/home" (click)="signOut()"><mat-icon>undo</mat-icon>{{
+        'navbar.mat-menu.sign-out' | translate }}</button>
+</mat-menu>
+
+<mat-menu class="mini-menu" #lang="matMenu">
+    <button *ngFor="let language of languagesList" mat-menu-item
+        (click)="setNewLang(language.abbrev)"><mat-icon>language</mat-icon>{{ language.link | translate
+        }}</button>
 </mat-menu>

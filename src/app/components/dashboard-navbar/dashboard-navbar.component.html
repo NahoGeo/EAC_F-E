@@ -12,47 +12,42 @@
         <mat-nav-list>
             <mat-list-item>
                 <button mat-button routerLink="/dashboard" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>dashboard</mat-icon>Main</button>
+                    class="side-menu-option"><mat-icon>dashboard</mat-icon>{{ 'dashboard-navbar.main' | translate }}</button>
             </mat-list-item>
             <mat-list-item>
-                <h5 mat-button>Configuraciones</h5>
+                <h5 mat-button>{{ 'dashboard-navbar.configs' | translate }}</h5>
             </mat-list-item>
             <mat-list-item>
                 <button mat-button routerLink="/home-config" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>home</mat-icon>Inicio</button>
+                    class="side-menu-option"><mat-icon>home</mat-icon>{{ 'dashboard-navbar.home' | translate }}</button>
             </mat-list-item>
             <mat-list-item>
                 <button mat-button routerLink="/products-config" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>store</mat-icon>Productos y Servicios</button>
+                    class="side-menu-option"><mat-icon>store</mat-icon>{{ 'dashboard-navbar.prodsAndSvcs' | translate }}</button>
             </mat-list-item>
             <mat-list-item>
                 <button mat-button routerLink="/galery" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>perm_media</mat-icon>Galería</button>
+                    class="side-menu-option"><mat-icon>perm_media</mat-icon>{{ 'dashboard-navbar.galery' | translate }}</button>
             </mat-list-item>
             <mat-list-item>
                 <button mat-button routerLink="/about" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>business</mat-icon>Acerca de</button>
+                    class="side-menu-option"><mat-icon>business</mat-icon>{{ 'dashboard-navbar.about' | translate }}</button>
             </mat-list-item>
             <mat-list-item>
                 <button mat-button routerLink="/contact" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>contacts</mat-icon>Contacto</button>
+                    class="side-menu-option"><mat-icon>contacts</mat-icon>{{ 'dashboard-navbar.contact' | translate }}</button>
             </mat-list-item>
             <mat-list-item>
-                <h5 mat-button>Acciones</h5>
+                <h5 mat-button>{{ 'dashboard-navbar.actions' | translate }}</h5>
             </mat-list-item>
             <mat-list-item>
                 <button mat-button routerLink="/users-config" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>supervisor_account</mat-icon>Cuentas</button>
+                    class="side-menu-option"><mat-icon>supervisor_account</mat-icon>{{ 'dashboard-navbar.accounts' | translate }}</button>
             </mat-list-item>
             <mat-list-item>
                 <button mat-button routerLink="/home" (click)="sidenav.toggle()"
-                    class="side-menu-option"><mat-icon>arrow_back</mat-icon>Salir</button>
+                    class="side-menu-option"><mat-icon>arrow_back</mat-icon>{{ 'dashboard-navbar.exit' | translate }}</button>
             </mat-list-item>
         </mat-nav-list>
     </mat-sidenav>
 </mat-sidenav-container>
-<!-- <mat-menu class="mini-menu" #home="matMenu">
-    <mat-divider></mat-divider>
-    <button mat-menu-item routerLink="/carousel" (click)="sidenav.toggle()"><mat-icon>vertical_split</mat-icon>carousel</button>
-    <mat-divider></mat-divider>
-</mat-menu> -->

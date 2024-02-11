@@ -11,11 +11,13 @@ export class CarouselService {
   private apiLink = 'http://localhost:3000/api/carousel'
   private apiLink2 = 'http://192.168.1.5:3000/api/carousel'
   private apiLink3 = 'https://leech-massive-correctly.ngrok-free.app/api/carousel'
+  private apiPython = 'http://127.0.0.1:5000/api/carousel'
+  private apiPython2 = 'http://192.168.1.5:5000/api/carousel'
 
   constructor(private httpClient: HttpClient) { }
 
   getCarousels(): Observable<any> {
-    return this.httpClient.get<any>(this.apiLink2)
+    return this.httpClient.get<any>(this.apiPython2)
   }
 
   getCarousel(id: string): Observable<any> {
@@ -26,18 +28,21 @@ export class CarouselService {
    * it save the carousel on the database
    */
   saveCarousel(body: FormData): Observable<any> {
-    return this.httpClient.post<any>(`${this.apiLink2}`, body)
+    return this.httpClient.post<any>(`${this.apiPython2}`, body)
   }
 
+  /**
+   * Edit an existing carousel
+   */
   editCarousel(id: string, body: Carousel): Observable<any> {
-    return this.httpClient.put<any>(`${this.apiLink2}/${id}`, body)
+    return this.httpClient.put<any>(`${this.apiPython2}/${id}`, body)
   }
 
   editCarouselWithImg(id: string, body: FormData): Observable<any> {
-    return this.httpClient.put<any>(`${this.apiLink2}/img/${id}`, body)
+    return this.httpClient.put<any>(`${this.apiPython2}/img/${id}`, body)
   }
 
   deleteCarousel(id: string): Observable<any> {
-    return this.httpClient.delete<any>(`${this.apiLink2}/${id}`)
+    return this.httpClient.delete<any>(`${this.apiPython2}/${id}`)
   }
 }

@@ -33,6 +33,15 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatCardModule } from '@angular/material/card';
 import { FooterComponent } from './footer/footer.component'
 
+// Languages imports
+import { HttpClient } from '@angular/common/http';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader'
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core'
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http)
+}
+
 
 
 
@@ -42,15 +51,6 @@ import { FooterComponent } from './footer/footer.component'
     NavbarComponent,
     DashboardNavbarComponent,
     DialogComponent,
-    SpinerComponent,
-    TableComponent,
-    ProductCardComponent,
-    FooterComponent
-  ],
-  exports: [
-    SignFormComponent,
-    NavbarComponent,
-    DashboardNavbarComponent,
     SpinerComponent,
     TableComponent,
     ProductCardComponent,
@@ -79,7 +79,23 @@ import { FooterComponent } from './footer/footer.component'
     MatTableModule,
     MatSortModule,
     MatPaginatorModule,
-    MatCardModule
+    MatCardModule,
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [ HttpClient ]
+      }
+    })
+  ],
+  exports: [
+    SignFormComponent,
+    NavbarComponent,
+    DashboardNavbarComponent,
+    SpinerComponent,
+    TableComponent,
+    ProductCardComponent,
+    FooterComponent
   ]
 })
 export class ComponentsModule { }

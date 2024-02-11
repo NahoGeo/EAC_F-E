@@ -1,0 +1,46 @@
+{
+    "home": {
+        "topProdTitle": "トップ商品"
+    },
+    "navbar": {
+        "home": "ホーム",
+        "prodsAndSvcs": "製品とサービス",
+        "galery": "ギャラリー",
+        "galery2": "画廊",
+        "about": "弊社について",
+        "about2": "当社について",
+        "contact": "お問い合わせ",
+        "account": "アカウント",
+        "lang": "言語",
+        "mat-menu": {
+            "dashboard": "ダッシュボード",
+            "sign-in": "サインイン",
+            "create-account": "登録する",
+            "account": "アカウント",
+            "sign-out": "サインアウト"
+        },
+        "lang-menu": {
+            "en": "英語(EN)",
+            "es": "スペイン語(SPA)",
+            "ja": "日本語(JPN)",
+            "it": "イタリア語(ITA)",
+            "fr": "フランス語 (FRA)",
+            "pt": "ポルトガル語(PT)",
+            "de": "ドイツ語(DE)"
+        }
+    },
+    "dashboard-navbar": {
+        "main": "ダッシュボード",
+        "configs": "設定",
+        "home": "ホーム",
+        "prodsAndSvcs": "製品とサービス",
+        "galery": "ギャラリー",
+        "galery2": "画廊",
+        "about": "弊社について",
+        "about2": "当社について",
+        "contact": "お問い合わせ",
+        "actions": "アクション",
+        "accounts": "アカウントたち",
+        "exit": "終了"
+    }
+}

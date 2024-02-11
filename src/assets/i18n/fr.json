@@ -1,0 +1,42 @@
+{
+    "home": {
+        "topProdTitle": "Meilleurs Produits"
+    },
+    "navbar": {
+        "home": "Accueil",
+        "prodsAndSvcs": "Produits et Services",
+        "galery": "Galerie",
+        "about": "À Propos de Nous",
+        "contact": "Contact",
+        "account": "Compte",
+        "lang": "Langue",
+        "mat-menu": {
+            "dashboard": "Tableau de Bord",
+            "sign-in": "Se Connecter",
+            "create-account": "S'inscrire",
+            "account": "Compte",
+            "sign-out": "Se Déconnecter"
+        },
+        "lang-menu": {
+            "en": "Anglais(EN)",
+            "es": "Espagnol(ES)",
+            "ja": "Japonais(JA)",
+            "it": "Italien(IT)",
+            "fr": "Français(FR)",
+            "pt": "Portugais(PT)",
+            "de": "Allemand(DE)"
+        }
+    },
+    "dashboard-navbar": {
+        "main": "Tableau de Bord",
+        "configs": "Paramètres",
+        "home": "Accueil",
+        "prodsAndSvcs": "Produits et Services",
+        "galery": "Galerie",
+        "about": "À Propos de Nous",
+        "contact": "Contact",
+        "actions": "Actions",
+        "accounts": "Compte",
+        "exit": "Sortie"
+    }
+}

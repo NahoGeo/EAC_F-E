@@ -1,5 +1,5 @@
 <div class="container">
-    <app-navbar></app-navbar>
+    <app-navbar (setLang)="setLenguage($event)"></app-navbar>
     
     <!-- Slideshow container -->
     <div class="slideshow-container">
@@ -28,7 +28,7 @@
     
     <br>
     <div *ngIf="showTopProd.showTopProducts">
-        <h3>Los mejores productos</h3>
+        <h3>{{ 'home.topProdTitle' | translate }}</h3>
         <app-product-card [products]="topProducts"></app-product-card>
     </div>
     <app-footer></app-footer>
