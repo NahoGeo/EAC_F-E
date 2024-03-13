@@ -112,3 +112,9 @@
 h3{
     text-align: center;
 }
+
+.main-image{
+    width: 100%;
+    aspect-ratio: 21/9;
+    object-fit: cover;
+}

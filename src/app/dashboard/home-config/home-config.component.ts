@@ -25,8 +25,16 @@ export class HomeConfigComponent implements OnInit {
   selectionDisable: boolean = false
   imgSelected: boolean = false
 
-  topProductsAvailable: WebConfig = {
-    showTopProducts: false
+  webConfigs: Array<WebConfig> = []
+
+  topProdConfig: WebConfig = {
+    configName: 'topProd',
+    status: false
+  }
+
+  asCarouselConfig: WebConfig = {
+    configName: 'asCarousel',
+    status: false
   }
 
   carouselToEdit: Carousel = {
@@ -35,6 +43,7 @@ export class HomeConfigComponent implements OnInit {
     imgName: '',
     title: '',
     description: '',
+    selected: false,
     createdAt: '',
     updatedAt: '',
     __v: ''
@@ -46,6 +55,7 @@ export class HomeConfigComponent implements OnInit {
     imgName: [this.carouselToEdit.imgName],
     title: [this.carouselToEdit.title, [Validators.required, Validators.minLength(2)]],
     description: [this.carouselToEdit.description, [Validators.required, Validators.minLength(5), Validators.maxLength(255)]],
+    selected: [this.carouselToEdit.selected],
     createdAt: [this.carouselToEdit.createdAt],
     updatedAt: [this.carouselToEdit.updatedAt],
     __v: [this.carouselToEdit.__v]
@@ -59,8 +69,35 @@ export class HomeConfigComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.getCarousels()
-    this.getTopProductsStatus()
+    this.getWebConfigs()
+  }
+
+  getWebConfigs() {
+    let webConfigObservable = {
+      next: (res: Response) => {
+        if (res.error) {
+          this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
+        } else {
+          this.webConfigs = res.data
+          for (let config of this.webConfigs) {
+            if (config.configName === 'asCarousel') {
+              this.asCarouselConfig = config
+            }
+            if (config.configName === 'topProd') {
+              this.topProdConfig = config
+            }
+          }
+          this.getCarousels()
+        }
+      },
+      error: (err: any) => {
+        console.error(err)
+        this.snackSvc.showSnackBar(err.error.message, 'cerrar', 'error')
+        this.waiting = false
+      }
+    }
+
+    this.configSvc.getWebConfigs().subscribe(webConfigObservable)
   }
 
   getCarousels() {
@@ -80,28 +117,7 @@ export class HomeConfigComponent implements OnInit {
         this.waiting = false
       }
     }
-    this.carouselSvc.getCarousels().subscribe(observer)
-  }
-
-  getTopProductsStatus() {
-    let observer = {
-      next: (res: Response) => {
-        if (res.error) {
-          this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
-          console.log(res.data)
-        } else {
-          let configs = res.data
-          this.topProductsAvailable = configs
-        }
-        this.waiting = false
-      },
-      error: (err: any) => {
-        console.error(err)
-        this.snackSvc.showSnackBar(err.error.message, 'cerrar', 'error')
-        this.waiting = false
-      }
-    }
-    this.configSvc.getTopProductsConfig().subscribe(observer)
+    this.carouselSvc.getCarousels('home-config').subscribe(observer)
   }
 
   setValues(_id: string) {
@@ -131,7 +147,7 @@ export class HomeConfigComponent implements OnInit {
     } */
   }
 
-  restartValues() {
+  restartCarouselValues() {
     this.edit = false
     this.createNew = false
     this.imgSelected = false
@@ -174,7 +190,7 @@ export class HomeConfigComponent implements OnInit {
           this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
         } else {
           this.snackSvc.showSnackBar(res.message, 'cerrar', 'success')
-          this.restartValues()
+          this.restartCarouselValues()
           this.getCarousels()
         }
         this.waiting = false
@@ -229,14 +245,57 @@ export class HomeConfigComponent implements OnInit {
     this.carouselSvc.deleteCarousel(id).subscribe(observer)
   }
 
-  topProductsAction() {
+  carouselOrImgOption() {
+
+  }
+
+  selectMainImg(imgId: string) {
+    this.waiting = true
+    for (let img of this.carouselImgs) {
+      if (img._id !== imgId) {
+        img.selected = false
+      }
+    }
+
+    let imgObserver = {
+      next: (res: Response) => {
+        if (res.error) {
+          this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
+        } else {
+          this.snackSvc.showSnackBar(res.message, 'cerrar', 'success')
+          this.getCarousels()
+        }
+        this.waiting = false
+      },
+      error: (err: any) => {
+        console.error('respuesta negativa al salvar imagen: ', err)
+        this.snackSvc.showSnackBar(err.error.message, 'cerrar', 'error')
+        this.waiting = false
+      }
+    }
+
+    this.carouselSvc.setMainImage(this.carouselImgs).subscribe(imgObserver)
+  }
+
+  actions(fromAction: string) {
     this.waiting = true
     let observer = {
       next: (res: Response) => {
         if (res.error) {
           this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
         } else {
-          this.topProductsAvailable = res.data
+          switch (fromAction) {
+            case 'topProd':
+              this.topProdConfig = res.data
+              break;
+
+            case 'asCarousel':
+              this.asCarouselConfig = res.data
+              break;
+
+            default:
+              break;
+          }
         }
         this.waiting = false
       },
@@ -246,7 +305,18 @@ export class HomeConfigComponent implements OnInit {
         this.waiting = false
       }
     }
-    this.configSvc.setTopProductsConfig(this.topProductsAvailable._id!, this.topProductsAvailable.showTopProducts).subscribe(observer)
+    switch (fromAction) {
+      case 'topProd':
+        this.configSvc.setTopProdConfig(this.topProdConfig).subscribe(observer)
+        break;
+
+      case 'asCarousel':
+        this.configSvc.setCarouselConfig(this.asCarouselConfig).subscribe(observer)
+        break;
+
+      default:
+        break;
+    }
   }
 
 }

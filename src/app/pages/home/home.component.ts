@@ -18,15 +18,30 @@ import { WebConfigService } from 'src/app/services/web-config.service';
 export class HomeComponent implements OnInit, OnDestroy {
   @ViewChild('textElement') textElement: ElementRef | undefined;
 
+  waitting: boolean = false
+
   slideIndex: number = 0;
   intervalId: any
   carouselImgs: Array<Carousel> = []
+  mainImg: Carousel = {
+    _id: '',
+    imgUrl: '',
+    imgName: '',
+    title: '',
+    description: ''
+  }
   interval = 5000
 
   textColor = ''
 
   showTopProd: WebConfig = {
-    showTopProducts: false
+    configName: 'topProd',
+    status: false
+  }
+
+  showAsCarousel: WebConfig = {
+    configName: 'asCarousel',
+    status: false
   }
 
   topProducts: Array<Product> = []
@@ -45,22 +60,48 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.getCarouselImgs()
-    this.showTopProducts()
+    this.waitting = true
+    this.getWebConfig()
   }
 
   setLenguage(lang?: string) {
     this.translate.setDefaultLang('en')
     if (!lang) {
       let selectedLeng: string = this.storageSvc.getItem('lang')
-      if(!selectedLeng){
+      if (!selectedLeng) {
         this.translate.use(this.translate.getBrowserLang()!)
-      }else{
+      } else {
         this.translate.use(selectedLeng)
       }
     } else {
       this.translate.use(lang)
     }
+  }
+
+  getWebConfig() {
+    let webConfigObserver = {
+      next: (res: Response) => {
+        if (res.error) {
+          this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
+          this.waitting = false
+        } else {
+          let webConfigs: Array<WebConfig> = res.data
+          for (let config of webConfigs) {
+            if (config.configName === 'asCarousel') {
+              this.showAsCarousel = config
+            } else if (config.configName === 'topProd') {
+              this.showTopProd = config
+            }
+          }
+          this.getCarouselImgs()
+        }
+      }, error: (err: any) => {
+        console.error(err)
+        this.snackSvc.showSnackBar(err.error.message, 'cerrar', 'error')
+        this.waitting = false
+      }
+    }
+    this.configSvc.getWebConfigs().subscribe(webConfigObserver)
   }
 
   getCarouselImgs() {
@@ -69,34 +110,27 @@ export class HomeComponent implements OnInit, OnDestroy {
         if (res.error) {
           this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
         } else {
-          this.carouselImgs = res.data
-          this.showSlide(this.slideIndex);
-          this.startImageSlider()
-        }
-      }, error: (err: any) => {
-        console.error(err)
-        this.snackSvc.showSnackBar(err.error.message, 'cerrar', 'error')
-      }
-    }
-    this.carouselsSvc.getCarousels().subscribe(observer)
-  }
-
-  showTopProducts() {
-    let configObserver = {
-      next: (res: Response) => {
-        if (res.error) {
-          this.snackSvc.showSnackBar(res.message, 'cerrar', 'error')
-        } else {
-          this.showTopProd = res.data
-          if (this.showTopProd) {
-            this.getTopProducts()
+          if (this.showAsCarousel.status) {
+            this.carouselImgs = res.data
+            this.showSlide(this.slideIndex);
+            this.startImageSlider()
+          } else {
+            this.mainImg = res.data
           }
         }
-      }, error: (err: any) => {
+        if (this.showTopProd.status) {
+          this.getTopProducts()
+        }else{
+          this.waitting = false
+        }
+      },
+      error: (err: any) => {
         console.error(err)
+        this.snackSvc.showSnackBar(err.error.message, 'cerrar', 'error')
+        this.waitting = false
       }
     }
-    this.configSvc.getTopProductsConfig().subscribe(configObserver)
+    this.carouselsSvc.getCarousels('home').subscribe(observer)
   }
 
   getTopProducts() {
@@ -107,8 +141,10 @@ export class HomeComponent implements OnInit, OnDestroy {
         } else {
           this.topProducts = res.data
         }
+        this.waitting = false
       }, error: (err: any) => {
         console.error(err)
+        this.waitting = false
       }
     }
     this.productsSvc.getProducts().subscribe(observer)

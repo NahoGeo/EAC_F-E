@@ -4,6 +4,7 @@ export interface Carousel {
     imgName: string
     title: string
     description: string
+    selected?: boolean
     createdAt?: any
     updatedAt?: any
     __v?: any

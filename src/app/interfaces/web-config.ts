@@ -1,7 +1,9 @@
+declare type ConfigName = 'topProd' | 'asCarousel'
+
 export interface WebConfig {
     _id?: string
-    showTopProducts: boolean
+    configName: ConfigName
+    status: boolean
     createdAt?: string
     updatedAt?: string
-    __v?: number
 }

@@ -1,8 +1,9 @@
 <div class="container">
+    <app-spiner *ngIf="waitting"></app-spiner>
     <app-navbar (setLang)="setLenguage($event)"></app-navbar>
     
     <!-- Slideshow container -->
-    <div class="slideshow-container">
+    <div *ngIf="showAsCarousel.status && carouselImgs.length > 0" class="slideshow-container">
     
         <!-- Full-width images with number and caption text -->
         <div *ngFor="let carousel of carouselImgs; let i = index" class="mySlides fade"
@@ -21,13 +22,15 @@
     </div>
     
     <!-- The dots/circles -->
-    <div id="dots-ctrl" style="text-align:center">
+    <div *ngIf="showAsCarousel.status" id="dots-ctrl" style="text-align:center">
         <span *ngFor="let dot of carouselImgs; let i = index" class="dot" [ngClass]="{'active': i === slideIndex}"
             (click)="currentSlide(i)"></span>
     </div>
+
+    <img class="main-image" *ngIf="!showAsCarousel.status && mainImg.imgUrl" [src]="mainImg.imgUrl" alt="proof imag">
     
     <br>
-    <div *ngIf="showTopProd.showTopProducts">
+    <div *ngIf="showTopProd.status && topProducts.length > 0">
         <h3>{{ 'home.topProdTitle' | translate }}</h3>
         <app-product-card [products]="topProducts"></app-product-card>
     </div>

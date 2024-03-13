@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { User } from '../interfaces/user';
 import { LocalStorageService } from './local-storage.service';
+import { WebConfig } from '../interfaces/web-config';
 
 @Injectable({
   providedIn: 'root'
@@ -18,24 +19,17 @@ export class WebConfigService {
     private storageSvc: LocalStorageService
   ) { }
 
-  getTopProductsConfig(): Observable<any> {
-    let user: User = this.storageSvc.getItem('user')
-    if(user){
-      let params = new HttpParams()
-      .set('userId', user._id!)
-      return this.httpClient.get<any>(`${this.apiLink2}/top-prod-status`, { params })
-    }else{
-      return this.httpClient.get<any>(`${this.apiLink2}/top-prod-status`)
-    }
+  getWebConfigs(): Observable<any> {
+    return this.httpClient.get<any>(`${this.apiLink2}/web-configs`)
   }
 
-  setTopProductsConfig(configsId: string, topProdStatus: boolean): Observable<any> {
+  setCarouselConfig(carouselConfig: WebConfig): Observable<any> {
     let user: User = this.storageSvc.getItem('user')
-    let body = {
-      userId: user._id,
-      configsId,
-      topProdStatus
-    }
-    return this.httpClient.put<any>(`${this.apiLink2}/set-top-prod-status`, body)
+    return this.httpClient.put<any>(`${this.apiLink2}/set-carousel-status/${user._id}`, carouselConfig)
+  }
+
+  setTopProdConfig(topProdConfig: WebConfig): Observable<any> {
+    let user: User = this.storageSvc.getItem('user')
+    return this.httpClient.put<any>(`${this.apiLink2}/set-top-prod-status/${user._id}`, topProdConfig)
   }
 }
