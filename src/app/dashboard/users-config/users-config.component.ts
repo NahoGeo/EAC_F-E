@@ -68,8 +68,6 @@ export class UsersConfigComponent implements OnInit {
 
   fillUsers(paginator?: any) {
     paginator = paginator ? paginator : { limit: 10, skip: 0, filter: '' }
-    console.log(paginator)
-    console.log('on fill users')
     this.waiting = true
     let userObserver = {
       next: (res: Response) => {
@@ -92,8 +90,6 @@ export class UsersConfigComponent implements OnInit {
   }
   fillCustomers(paginator?: any) {
     paginator = paginator ? paginator : { limit: 10, skip: 0, filter: '' }
-    console.log(paginator)
-    console.log('on fill customers')
     this.waiting = true
     let customerObserver = {
       next: (res: Response) => {
@@ -116,8 +112,6 @@ export class UsersConfigComponent implements OnInit {
   }
   fillClients(paginator?: any) {
     paginator = paginator ? paginator : { limit: 10, skip: 0, filter: '' }
-    console.log(paginator)
-    console.log('on fill clients')
     this.waiting = true
     let clientObserver = {
       next: (res: Response) => {
