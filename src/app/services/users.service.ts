@@ -15,7 +15,6 @@ export class UsersService {
   constructor(private httpClient: HttpClient) { }
 
   getUsers(userType: UserType | string, limit: any, skip: any, filter: string): Observable<any> {
-    console.log(filter)
     let params = new HttpParams()
       .set('limit', limit)
       .set('skip', skip)
