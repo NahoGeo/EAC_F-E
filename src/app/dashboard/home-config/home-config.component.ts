@@ -45,8 +45,7 @@ export class HomeConfigComponent implements OnInit {
     description: '',
     selected: false,
     createdAt: '',
-    updatedAt: '',
-    __v: ''
+    updatedAt: ''
   }
 
   carouselForm = this.fb.group({
@@ -57,8 +56,7 @@ export class HomeConfigComponent implements OnInit {
     description: [this.carouselToEdit.description, [Validators.required, Validators.minLength(5), Validators.maxLength(255)]],
     selected: [this.carouselToEdit.selected],
     createdAt: [this.carouselToEdit.createdAt],
-    updatedAt: [this.carouselToEdit.updatedAt],
-    __v: [this.carouselToEdit.__v]
+    updatedAt: [this.carouselToEdit.updatedAt]
   })
 
   constructor(

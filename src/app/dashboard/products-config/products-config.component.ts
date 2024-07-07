@@ -30,8 +30,7 @@ export class ProductsConfigComponent {
     title: '',
     description: '',
     createdAt: '',
-    updatedAt: '',
-    __v: ''
+    updatedAt: ''
   }
 
   productForm = this.fb.group({
@@ -41,8 +40,7 @@ export class ProductsConfigComponent {
     title: [this.productToEdit.title, [Validators.required, Validators.minLength(2)]],
     description: [this.productToEdit.description, [Validators.required, Validators.minLength(5), Validators.maxLength(255)]],
     createdAt: [this.productToEdit.createdAt],
-    updatedAt: [this.productToEdit.updatedAt],
-    __v: [this.productToEdit.__v]
+    updatedAt: [this.productToEdit.updatedAt]
   })
 
   constructor(
