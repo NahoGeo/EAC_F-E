@@ -3,15 +3,14 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs'
 import { User } from 'src/app/interfaces/user';
 import { UserType } from 'src/app/interfaces/user-type';
+import links from '../links';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SingUpService {
 
-  private apiLink = 'http://localhost:3000/api/sign'
-  private apiLink2 = 'http://192.168.1.5:3000/api/sign'
-  private apiLink3 = 'https://leech-massive-correctly.ngrok-free.app/api/sign'
+  private apiLink = `${links}/sign`
 
   constructor(private httpClient: HttpClient) { }
 
@@ -20,22 +19,22 @@ export class SingUpService {
    * @returns an array with all the users in the DB
    */
   getUsers(): Observable<Array<User>> {
-    return this.httpClient.get<any>(`${this.apiLink2}`)
+    return this.httpClient.get<any>(`${this.apiLink}`)
   }
 
   getUser(id: string | number): Observable<User> {
-    return this.httpClient.get<any>(`${this.apiLink2}/${id}`)
+    return this.httpClient.get<any>(`${this.apiLink}/${id}`)
   }
 
   signUp(body: User, userType: UserType | string): Observable<any> {
-    return this.httpClient.post<User>(`${this.apiLink2}/sign-up/${userType}`, body)
+    return this.httpClient.post<User>(`${this.apiLink}/sign-up/${userType}`, body)
   }
 
   editUser(id: string | number, body: User): Observable<any> {
-    return this.httpClient.put<User>(`${this.apiLink2}/${id}`, body)
+    return this.httpClient.put<User>(`${this.apiLink}/${id}`, body)
   }
 
   deleteUser(id: string | number): Observable<any> {
-    return this.httpClient.delete<any>(`${this.apiLink2}/${id}`)
+    return this.httpClient.delete<any>(`${this.apiLink}/${id}`)
   }
 }

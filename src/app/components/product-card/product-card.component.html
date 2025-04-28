@@ -13,7 +13,7 @@
         </mat-card-content>
         <mat-card-actions>
             <button mat-raised-button class="success" (click)="quotation(product._id)">Solicitar cotización</button>
-            <button mat-raised-button class="check" (click)="checkMore(product._id)">Ver más</button>
+            <button mat-raised-button class="check" [routerLink]="['/product', product._id]">Ver más</button>
         </mat-card-actions>
     </mat-card>
 </div>

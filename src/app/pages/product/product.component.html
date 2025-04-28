@@ -1,0 +1,16 @@
+<div class="container">
+    <app-spiner *ngIf="waitting"></app-spiner>
+    <app-navbar></app-navbar>
+    <mat-grid-list cols="2" rowHeight="50vh">
+        <mat-grid-tile colspan="1" rowspan="1">
+            <img [src]="product.imgUrl" [alt]="product.title" width="100%">
+        </mat-grid-tile>
+        <mat-grid-tile colspan="1" rowspan="1" [style]="">
+            <div>
+                <h1 style="text-align: center;">{{product.title}}</h1><br>
+                <p>{{product.description}}</p>
+            </div>
+        </mat-grid-tile>
+    </mat-grid-list>
+    <app-footer></app-footer>
+</div>

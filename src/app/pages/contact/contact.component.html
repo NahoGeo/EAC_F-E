@@ -1,5 +1,31 @@
 <div class="container">
     <app-navbar></app-navbar>
-    <p>contact works!</p>
+    <mat-grid-list [cols]="colSize" rowHeight="80vh">
+        <mat-grid-tile>
+            <div>
+                <img src="../../../assets/eac_logo.png" alt="Logo">
+                <h3>Contáctanos:</h3>
+                <form class="example-form" [formGroup]="contactForm" (ngSubmit)="sendContactForm()">
+                    <mat-form-field class="example-full-width">
+                        <mat-label>Nombre</mat-label>
+                        <input matInput placeholder="Nombre" formControlName="name">
+                    </mat-form-field>
+                    <mat-form-field class="example-full-width">
+                        <mat-label>Correo</mat-label>
+                        <input matInput placeholder="Correo" formControlName="email">
+                    </mat-form-field>
+                    <mat-form-field class="example-full-width">
+                        <mat-label>Mensaje</mat-label>
+                        <textarea matInput placeholder="Mensaje" formControlName="message"></textarea>
+                    </mat-form-field>
+                </form>
+            </div>
+        </mat-grid-tile>
+        <mat-grid-tile>
+            <div id="map">
+                hello
+            </div>
+        </mat-grid-tile>
+    </mat-grid-list>
     <app-footer></app-footer>
 </div>

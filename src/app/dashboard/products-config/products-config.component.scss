@@ -68,7 +68,7 @@ mat-card {
 }
 
 button {
-    margin: 0px 0px 5px 0px;
+    margin-right: 5px;
     z-index: 0;
 }
 
@@ -87,5 +87,9 @@ button {
 }
 
 mat-card-actions {
+    display: flex !important;
+    flex-direction: row;
+    align-items: flex-end;
+    height: 100%;
     margin-top: 10px;
 }

@@ -15,8 +15,4 @@ export class ProductCardComponent {
   quotation(id: string) {
     this.getQuotation.emit(id)
   }
-
-  checkMore(id: string) {
-    this.moreDetails.emit(id)
-  }
 }

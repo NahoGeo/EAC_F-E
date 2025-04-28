@@ -13,6 +13,7 @@ import { HomeConfigComponent } from './dashboard/home-config/home-config.compone
 import { UsersConfigComponent } from './dashboard/users-config/users-config.component';
 import { ProductsConfigComponent } from './dashboard/products-config/products-config.component';
 import { AccountComponent } from './pages/account/account.component';
+import { ProductComponent } from './pages/product/product.component';
 
 const routes: Routes = [
   //Pages Routes
@@ -23,6 +24,10 @@ const routes: Routes = [
   {
     path: 'products',
     component: ProductsComponent
+  },
+  {
+    path: 'product/:prodId',
+    component:ProductComponent
   },
   {
     path: 'galery',
